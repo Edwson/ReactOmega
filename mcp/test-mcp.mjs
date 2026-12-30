@@ -34,11 +34,11 @@ try {
   const list = sc(await client.callTool({ name: "list_components", arguments: {} }));
   ok(Array.isArray(list.results) && list.results.length === TOTAL, `list_components returns every component (${TOTAL}, got ${list.results?.length})`);
 
-  const filtered = sc(await client.callTool({ name: "list_components", arguments: { category: "text" } }));
-  ok(filtered.results.length === inCat("text") && filtered.results.every((c) => c.category === "text"), `list_components filters by category (${inCat("text")} text)`);
+  const filtered = sc(await client.callTool({ name: "list_components", arguments: { category: "input" } }));
+  ok(filtered.results.length === inCat("input") && filtered.results.every((c) => c.category === "input"), `list_components filters by category (${inCat("input")} input)`);
 
-  const physics = sc(await client.callTool({ name: "list_components", arguments: { category: "physics" } }));
-  ok(physics.results.length === inCat("physics") && physics.results.every((c) => c.category === "physics"), `list_components returns ${inCat("physics")} physics components`);
+  const physics = sc(await client.callTool({ name: "list_components", arguments: { category: "object" } }));
+  ok(physics.results.length === inCat("object") && physics.results.every((c) => c.category === "object"), `list_components returns ${inCat("object")} object components`);
 
   const shader = sc(await client.callTool({ name: "list_components", arguments: { category: "shader" } }));
   ok(shader.results.length === inCat("shader") && shader.results.every((c) => c.category === "shader"), `list_components returns ${inCat("shader")} shader components`);

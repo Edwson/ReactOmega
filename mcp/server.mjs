@@ -41,7 +41,7 @@ server.registerTool(
   "list_components",
   {
     title: "List ReactOmega components",
-    description: "List every component (name, title, category, description, tags). Optionally filter by category or a keyword query.",
+    description: "List every component (name, title, category, shelf, description, tags). Prefer shelf 'current'; 'classic' ones are kept for older projects. Optionally filter by category or a keyword query.",
     inputSchema: {
       category: z.enum(CATEGORIES).optional().describe(`Restrict to one category: ${CATEGORIES.join(", ")}.`),
       query: z.string().optional().describe("Case-insensitive keyword across name/title/description/tags."),
