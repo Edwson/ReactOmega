@@ -1,6 +1,14 @@
 {
   "$comment": "Single source of truth for the ReactOmega registry. scripts/build-registry.mjs reads this + the component source files to generate registry.json, public/r/*.json (shadcn-compatible), and llms.txt. 'uses' lists internal registry dependencies (primitives). 'dependencies' lists npm packages a consumer must install.",
-  "version": "1.2.0",
+  "version": "2.0.0",
+  "categories": {
+    "input": "Input",
+    "feedback": "Feedback",
+    "data": "Data",
+    "type": "Type",
+    "object": "Objects",
+    "shader": "Materials"
+  },
   "primitives": {
     "utils": {
       "title": "cn() utility",
@@ -36,504 +44,2403 @@
     }
   },
   "components": {
-    "split-text": {
-      "title": "Split Text",
-      "category": "text",
-      "description": "Reveals text per character or word on scroll into view with a staggered spring rise. Screen-reader safe via aria-label.",
+    "command-menu": {
+      "title": "Command Menu",
+      "category": "input",
+      "description": "Find anything and do it from the keyboard: fuzzy search with marked letters, nested pages, recent items, slow results without jumping, and an empty state that offers a next step.",
       "tags": [
-        "text",
-        "reveal",
-        "scroll",
-        "stagger"
+        "command palette",
+        "search",
+        "dialog",
+        "keyboard",
+        "async",
+        "fuzzy"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Ctrl or Command K opens; arrows and Page keys move; Enter runs; Backspace in an empty field goes back a page; Escape closes.",
+      "props": [
+        {
+          "name": "groups",
+          "type": "CommandGroup[]",
+          "default": "",
+          "required": true,
+          "doc": "Headings with items; an item runs onSelect or opens a page"
+        },
+        {
+          "name": "search",
+          "type": "CommandSearch",
+          "default": "",
+          "required": false,
+          "doc": "Async results: heading, run(query, signal), loadingText, minLength"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Render in place instead of in a dialog"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "",
+          "required": false,
+          "doc": "Dialog state, controlled"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Dialog state at first, uncontrolled"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called when the dialog opens or closes"
+        },
+        {
+          "name": "hotkey",
+          "type": "string | null",
+          "default": "\"k\"",
+          "required": false,
+          "doc": "Letter used with Ctrl or Command"
+        },
+        {
+          "name": "defaultRecent",
+          "type": "string[]",
+          "default": "",
+          "required": false,
+          "doc": "Item ids shown under Recent"
+        },
+        {
+          "name": "onRecentChange",
+          "type": "(ids) => void",
+          "default": "",
+          "required": false,
+          "doc": "Store the recent ids yourself"
+        },
+        {
+          "name": "emptyActions",
+          "type": "(query) => CommandItem[]",
+          "default": "",
+          "required": false,
+          "doc": "Choices offered when nothing matches"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search or type a command\"",
+          "required": false,
+          "doc": "Placeholder of the first page"
+        }
       ]
     },
-    "shiny-text": {
-      "title": "Shiny Text",
-      "category": "text",
-      "description": "A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.",
+    "date-range": {
+      "title": "Date Range",
+      "category": "input",
+      "description": "Two dates by pointer, keyboard or typing. Shows the length as you choose, explains why a day cannot be used, and follows the locale for months, field order and week start.",
       "tags": [
-        "text",
-        "shine",
-        "css"
+        "calendar",
+        "date picker",
+        "booking",
+        "range",
+        "intl",
+        "form"
       ],
       "dependencies": [],
       "uses": [
-        "utils"
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Down from a field enters the calendar; arrows by day and week, Home and End within the week, Page keys by month, Shift with Page by year; Enter picks; Escape undoes the first day or closes.",
+      "props": [
+        {
+          "name": "value",
+          "type": "{ start, end }",
+          "default": "",
+          "required": false,
+          "doc": "YYYY-MM-DD strings or null, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "{ start, end }",
+          "default": "",
+          "required": false,
+          "doc": "Range at first, uncontrolled"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value) => void",
+          "default": "",
+          "required": false,
+          "doc": "end is null while the person is still choosing"
+        },
+        {
+          "name": "unit",
+          "type": "\"nights\" | \"days\"",
+          "default": "\"nights\"",
+          "required": false,
+          "doc": "Whether the last day is a day of leaving or included"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "1",
+          "required": false,
+          "doc": "Shortest range"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Longest range"
+        },
+        {
+          "name": "minDate",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "First usable day"
+        },
+        {
+          "name": "maxDate",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Last usable day"
+        },
+        {
+          "name": "unavailable",
+          "type": "(date) => string | boolean | null",
+          "default": "",
+          "required": false,
+          "doc": "Return the reason a day is taken"
+        },
+        {
+          "name": "presets",
+          "type": "DateRangePreset[]",
+          "default": "",
+          "required": false,
+          "doc": "Shortcuts under the calendar"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Show the calendar in place instead of in a popover"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "\"en-GB\"",
+          "required": false,
+          "doc": "BCP 47 tag"
+        },
+        {
+          "name": "defaultMonth",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Month shown first, YYYY-MM"
+        },
+        {
+          "name": "labels",
+          "type": "Partial<DateRangeLabels>",
+          "default": "",
+          "required": false,
+          "doc": "Replace any of the texts"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts as name-start and name-end"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Disable the control"
+        }
       ]
     },
-    "gradient-text": {
-      "title": "Gradient Text",
-      "category": "text",
-      "description": "An animated multi-stop gradient flows through the text. Pure CSS.",
+    "combobox": {
+      "title": "Combobox",
+      "category": "input",
+      "description": "Searchable select for one value or several. Chips stay on one line with the rest counted, only visible rows are drawn, new options can be created, and the list opens upward when it has to.",
       "tags": [
-        "text",
-        "gradient",
-        "css"
+        "select",
+        "autocomplete",
+        "multi-select",
+        "chips",
+        "virtual list",
+        "form"
       ],
       "dependencies": [],
       "uses": [
-        "utils"
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Type to filter; arrows and Page keys move; Enter picks; Escape closes and keeps the value; Backspace twice removes the newest chip.",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "default": "",
+          "required": true,
+          "doc": "value, label, and optional description, group, disabled"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Pick several; value becomes string[]"
+        },
+        {
+          "name": "value",
+          "type": "string | null | string[]",
+          "default": "",
+          "required": false,
+          "doc": "Picked value, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null | string[]",
+          "default": "",
+          "required": false,
+          "doc": "Picked value at first, uncontrolled"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called with the new value"
+        },
+        {
+          "name": "onCreate",
+          "type": "(label) => ComboboxOption",
+          "default": "",
+          "required": false,
+          "doc": "Offer to create what was typed"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Show a button that empties the field"
+        },
+        {
+          "name": "emptyText",
+          "type": "(query) => ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Message when nothing matches"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Mark the field as wrong"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts the value, repeated when multiple"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Disable the field"
+        }
       ]
     },
-    "count-up": {
-      "title": "Count Up",
-      "category": "text",
-      "description": "Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.",
+    "range-slider": {
+      "title": "Range Slider",
+      "category": "input",
+      "description": "One or two thumbs, with the shape of the data behind the track, ticks, snapping, value bubbles that never overlap and linked number fields. Drag the span between the thumbs to move both.",
       "tags": [
-        "text",
+        "slider",
+        "range",
+        "filter",
+        "histogram",
+        "form"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Arrow keys step, Shift with arrows or Page Up and Page Down step by ten, Home and End go to the limits. In a field, Up and Down step and Enter applies.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "Visible label, also names the thumbs"
+        },
+        {
+          "name": "value",
+          "type": "number[]",
+          "default": "",
+          "required": false,
+          "doc": "Controlled value: one number or two"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number[]",
+          "default": "[min, max]",
+          "required": false,
+          "doc": "Starting value; its length sets the number of thumbs"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number[]) => void",
+          "default": "",
+          "required": false,
+          "doc": "Every change, also while dragging"
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number[]) => void",
+          "default": "",
+          "required": false,
+          "doc": "Once, when a change is finished"
+        },
+        {
+          "name": "min / max / step",
+          "type": "number",
+          "default": "0 / 100 / 1",
+          "required": false,
+          "doc": "Scale"
+        },
+        {
+          "name": "minGap",
+          "type": "number",
+          "default": "0",
+          "required": false,
+          "doc": "Smallest gap between two thumbs"
+        },
+        {
+          "name": "histogram",
+          "type": "number[]",
+          "default": "",
+          "required": false,
+          "doc": "Counts in equal buckets from min to max"
+        },
+        {
+          "name": "marks",
+          "type": "{ value, label? }[]",
+          "default": "",
+          "required": false,
+          "doc": "Ticks under the track"
+        },
+        {
+          "name": "snapToMarks",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Only allow marked values"
+        },
+        {
+          "name": "bubbles",
+          "type": "\"active\" | \"always\" | \"never\"",
+          "default": "\"active\"",
+          "required": false,
+          "doc": "When value bubbles show"
+        },
+        {
+          "name": "fields",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Linked number fields"
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "default": "",
+          "required": false,
+          "doc": "Text for bubbles and screen readers"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Unit inside the fields"
+        },
+        {
+          "name": "endLabels",
+          "type": "[string, string]",
+          "default": "[\"From\", \"To\"]",
+          "required": false,
+          "doc": "Names of the two ends"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts one hidden input per thumb"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Turns it off"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
+      ]
+    },
+    "segmented": {
+      "title": "Segmented",
+      "category": "input",
+      "description": "A switch between a few choices. One thumb slides between labels of unequal width, can be dragged, and the row scrolls when the labels do not fit.",
+      "tags": [
+        "radio group",
+        "tabs",
+        "filter",
+        "toggle",
+        "drag",
+        "form"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Arrow keys move and select, wrapping at the ends; Home and End jump; disabled options are skipped.",
+      "props": [
+        {
+          "name": "options",
+          "type": "SegmentedOption[]",
+          "default": "",
+          "required": true,
+          "doc": "Choices with value, label, and optional icon, count, disabled and hideLabel"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Selected value, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Selected value at first, uncontrolled"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called on a choice; a drag reports once, on release"
+        },
+        {
+          "name": "stretch",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Fill the container and share spare room"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts the value with a form"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Disable the control"
+        }
+      ]
+    },
+    "otp-input": {
+      "title": "OTP Input",
+      "category": "input",
+      "description": "Boxes for a one-time code that act like a single field. One real field sits over them, so autofill, paste and screen readers work as usual. Finds the code inside a pasted message.",
+      "tags": [
+        "one-time code",
+        "verification",
+        "pin",
+        "sign in",
+        "paste",
+        "form"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Arrows, Home and End move between slots; typing replaces the slot; Backspace deletes and steps back.",
+      "props": [
+        {
+          "name": "length",
+          "type": "number",
+          "default": "6",
+          "required": false,
+          "doc": "Number of characters"
+        },
+        {
+          "name": "groups",
+          "type": "number[]",
+          "default": "two halves",
+          "required": false,
+          "doc": "How slots are grouped, for example [3, 3]"
+        },
+        {
+          "name": "allow",
+          "type": "\"digits\" | \"letters-and-digits\"",
+          "default": "\"digits\"",
+          "required": false,
+          "doc": "Accepted characters"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "The code, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "required": false,
+          "doc": "The code at first, uncontrolled"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called on every edit"
+        },
+        {
+          "name": "onComplete",
+          "type": "(value) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called when the last slot is filled"
+        },
+        {
+          "name": "status",
+          "type": "\"idle\" | \"checking\" | \"error\" | \"success\"",
+          "default": "\"idle\"",
+          "required": false,
+          "doc": "Where the check stands"
+        },
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Text under the slots, announced"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Visible label"
+        },
+        {
+          "name": "resend",
+          "type": "{ after, onResend }",
+          "default": "",
+          "required": false,
+          "doc": "Countdown that becomes a button"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Form field name"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Disable the field"
+        }
+      ]
+    },
+    "file-drop": {
+      "title": "File Drop",
+      "category": "input",
+      "description": "An upload field that states its rules first. Drop, browse or paste, with progress, cancel, retry and remove for each file, and a real file input underneath.",
+      "tags": [
+        "upload",
+        "file",
+        "dropzone",
+        "drag and drop",
+        "paste",
+        "progress"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Tab to the field and press Space or Enter to browse. Paste works while the field is focused. Each file has its own cancel, retry and remove buttons.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Name of the field. Required."
+        },
+        {
+          "name": "upload",
+          "type": "(file, { onProgress, signal }) => Promise",
+          "default": "",
+          "required": false,
+          "doc": "Sends one file. Leave out to post files with the form."
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Same format as a file input."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Largest file in bytes."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Most files allowed."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Allow more than one."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "written from the rules",
+          "required": false,
+          "doc": "Replaces the rules line."
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "FileDropItem[], FileDropItem[], (items) => void",
+          "default": "[]",
+          "required": false,
+          "doc": "Controlled or uncontrolled list, including each file's status."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts the files, or each string that upload resolved with."
+        },
+        {
+          "name": "parallel",
+          "type": "number",
+          "default": "3",
+          "required": false,
+          "doc": "Uploads at the same time."
+        },
+        {
+          "name": "disabled / required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "As on a file input."
+        },
+        {
+          "name": "ref",
+          "type": "{ addFiles, browse }",
+          "default": "",
+          "required": false,
+          "doc": "Add files or open the picker from code."
+        }
+      ]
+    },
+    "toast": {
+      "title": "Toast",
+      "category": "feedback",
+      "description": "Short messages that pile up neatly in a corner and leave when they’ve been read. Call toast() from anywhere. The stack opens on hover, tap or focus, timers wait while it is open or the tab is hidden, and one toast can follow a task from saving to saved, or to failed with a retry.",
+      "tags": [
+        "toast",
+        "notification",
+        "undo",
+        "promise",
+        "swipe"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "F6 goes to the newest toast and back again, Tab moves through the stack, Escape dismisses the focused toast.",
+      "props": [
+        {
+          "name": "toast(title, options)",
+          "type": "(string, ToastOptions) => string",
+          "default": "",
+          "required": false,
+          "doc": "Shows a toast and returns its id. Options: id, description, tone, action, duration, toaster, onClose."
+        },
+        {
+          "name": "toast.success, toast.error",
+          "type": "(string, ToastOptions) => string",
+          "default": "",
+          "required": false,
+          "doc": "Shortcuts for the good and bad tones. Errors stay until dismissed and are announced at once."
+        },
+        {
+          "name": "toast.promise(task, options)",
+          "type": "(Promise | () => Promise, ToastPromiseOptions) => string",
+          "default": "",
+          "required": false,
+          "doc": "Follows a task in one toast. Pass a function to offer a retry when it fails."
+        },
+        {
+          "name": "toast.dismiss(id)",
+          "type": "(id?: string) => void",
+          "default": "",
+          "required": false,
+          "doc": "Closes one toast, or all of them."
+        },
+        {
+          "name": "position",
+          "type": "\"bottom-right\" | \"bottom-center\" | \"bottom-left\" | \"top-right\" | \"top-center\" | \"top-left\"",
+          "default": "\"bottom-right\"",
+          "required": false,
+          "doc": "Where the stack sits."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "3",
+          "required": false,
+          "doc": "How many show in the closed stack."
+        },
+        {
+          "name": "hotkey",
+          "type": "string",
+          "default": "\"F6\"",
+          "required": false,
+          "doc": "Key that moves focus to the stack and back."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Shows only toasts sent with the same toaster option."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Notifications\"",
+          "required": false,
+          "doc": "Name of the region for screen readers."
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "default": "\"Dismiss\"",
+          "required": false,
+          "doc": "Name of the close button for screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Pass absolute to pin the stack to a positioned parent."
+        }
+      ]
+    },
+    "sheet": {
+      "title": "Sheet",
+      "category": "feedback",
+      "description": "A bottom sheet on phones that becomes a side panel on wide screens. Snap points, drag with real velocity, scrolling that hands over properly, and an optional question before unsaved changes are lost.",
+      "tags": [
+        "sheet",
+        "drawer",
+        "dialog",
+        "modal",
+        "side panel",
+        "bottom sheet"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Tab stays inside, Escape closes or asks first, Up and Down on the handle change the height, focus returns to the button that opened it.",
+      "props": [
+        {
+          "name": "open / defaultOpen / onOpenChange",
+          "type": "boolean, boolean, (open) => void",
+          "default": "false",
+          "required": false,
+          "doc": "Controlled or uncontrolled open state. Setting open to false always closes."
+        },
+        {
+          "name": "trigger",
+          "type": "ReactElement",
+          "default": "",
+          "required": false,
+          "doc": "Button that opens it."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Heading and name of the dialog. Required."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "One line under the heading."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode | (close) => ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Pinned to the bottom at every height."
+        },
+        {
+          "name": "snapPoints",
+          "type": "number[]",
+          "default": "fits the content",
+          "required": false,
+          "doc": "Resting heights on a phone, low to high. Up to 1 is a share of the screen, above 1 is pixels."
+        },
+        {
+          "name": "snap / defaultSnap / onSnapChange",
+          "type": "number, number, (index) => void",
+          "default": "0",
+          "required": false,
+          "doc": "Which resting height is in use."
+        },
+        {
+          "name": "guard",
+          "type": "boolean | string",
+          "default": "false",
+          "required": false,
+          "doc": "Ask before closing. A string replaces the question."
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "default": "\"right\"",
+          "required": false,
+          "doc": "Side of the panel on wide screens."
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "default": "768",
+          "required": false,
+          "doc": "Window width in px at which it becomes a panel."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "default": "420",
+          "required": false,
+          "doc": "Panel width in px."
+        },
+        {
+          "name": "keepLabel / discardLabel / closeLabel",
+          "type": "string",
+          "default": "\"Keep editing\" / \"Discard\" / \"Close\"",
+          "required": false,
+          "doc": "Button texts."
+        }
+      ]
+    },
+    "hold-button": {
+      "title": "Hold Button",
+      "category": "feedback",
+      "description": "Press and hold for something that is hard to take back. The fill is the clock, letting go early springs back, and anyone who cannot hold can click twice instead. Undo can follow, with its time shown draining.",
+      "tags": [
+        "hold",
+        "confirm",
+        "destructive",
+        "undo",
+        "button"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Hold Space or Enter. Or tap the key once, then once more to confirm. Escape cancels.",
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Label at rest. Required."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void | Promise",
+          "default": "",
+          "required": false,
+          "doc": "Runs when the fill completes. A promise shows the busy state, a rejection the failed state. Required."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "1000",
+          "required": false,
+          "doc": "Milliseconds to hold."
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "default": "",
+          "required": false,
+          "doc": "Offers Undo afterwards."
+        },
+        {
+          "name": "undoWindow",
+          "type": "number",
+          "default": "8000",
+          "required": false,
+          "doc": "Milliseconds Undo stays. Waits while Undo is hovered or focused."
+        },
+        {
+          "name": "onFinal",
+          "type": "() => void",
+          "default": "",
+          "required": false,
+          "doc": "Runs once it can no longer be undone."
+        },
+        {
+          "name": "tone",
+          "type": "\"bad\" | \"neutral\"",
+          "default": "\"bad\"",
+          "required": false,
+          "doc": "Red for destructive actions."
+        },
+        {
+          "name": "holdingLabel / armedLabel / busyLabel / doneLabel / failedLabel / undoLabel",
+          "type": "string",
+          "default": "\"Keep holding\" / \"Press again to confirm\" / \"Working\" / \"Done\" / \"Failed. Hold to retry\" / \"Undo\"",
+          "required": false,
+          "doc": "Label for each state. The button is as wide as the longest, so it never resizes."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Turns it off."
+        }
+      ]
+    },
+    "number-flow": {
+      "title": "Number Flow",
+      "category": "data",
+      "description": "A number whose digits roll one by one to a new value. Handles currency, percent, units and compact notation, changes of sign and length, and interruption mid-roll. Screen readers get one plain number.",
+      "tags": [
         "number",
         "counter",
-        "scroll"
+        "intl",
+        "currency",
+        "animation"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Not focusable. It is text.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "",
+          "required": true,
+          "doc": "The number to show"
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions",
+          "default": "",
+          "required": false,
+          "doc": "Currency, percent, unit or compact"
+        },
+        {
+          "name": "locales",
+          "type": "string | string[]",
+          "default": "\"en-US\"",
+          "required": false,
+          "doc": "Locale for formatting"
+        },
+        {
+          "name": "trend",
+          "type": "\"auto\" | \"up\" | \"down\"",
+          "default": "\"auto\"",
+          "required": false,
+          "doc": "Which way digits roll"
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Announce the value once it has been still for 0.6 s"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Text before the number"
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Text after the number"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
       ]
     },
-    "magnetic": {
-      "title": "Magnetic",
-      "category": "interaction",
-      "description": "Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.",
+    "data-table": {
+      "title": "Data Table",
+      "category": "data",
+      "description": "A typed table with sorting, column resizing, a sticky header and first column, row selection with a bulk bar, expandable rows, and loading, empty and error states. In a narrow container it becomes a list with the same features.",
       "tags": [
-        "interaction",
-        "pointer",
-        "magnetic",
-        "hover"
+        "table",
+        "sort",
+        "select",
+        "resize",
+        "responsive"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
-      ]
-    },
-    "spotlight-card": {
-      "title": "Spotlight Card",
-      "category": "interaction",
-      "description": "A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.",
-      "tags": [
-        "interaction",
-        "card",
-        "spotlight",
-        "pointer"
       ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
+      "keyboard": "Tab reaches headers, column widths and rows. Enter sorts. Left and Right resize, Enter on a width fits it to its content. Up and Down move between checkboxes, with Shift they extend the selection.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "Shown above and names the table"
+        },
+        {
+          "name": "columns",
+          "type": "DataTableColumn<T>[]",
+          "default": "",
+          "required": true,
+          "doc": "id, header, value, cell, align, sortable, sortFirst, width, minWidth, narrow"
+        },
+        {
+          "name": "rows",
+          "type": "T[]",
+          "default": "",
+          "required": true,
+          "doc": "The data"
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: T) => string",
+          "default": "",
+          "required": true,
+          "doc": "Stable id"
+        },
+        {
+          "name": "getRowLabel",
+          "type": "(row: T) => string",
+          "default": "",
+          "required": true,
+          "doc": "Short name for checkbox labels"
+        },
+        {
+          "name": "sort / defaultSort",
+          "type": "{ column, direction } | null",
+          "default": "null",
+          "required": false,
+          "doc": "Sort state"
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called when the sort changes"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Adds checkboxes"
+        },
+        {
+          "name": "selected / defaultSelected",
+          "type": "string[]",
+          "default": "[]",
+          "required": false,
+          "doc": "Selected ids"
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(ids: string[]) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called when the selection changes"
+        },
+        {
+          "name": "bulkActions",
+          "type": "(ids, clear) => ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Buttons for the bar shown while rows are selected"
+        },
+        {
+          "name": "renderDetail",
+          "type": "(row: T) => ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Adds an expander to each row"
+        },
+        {
+          "name": "status",
+          "type": "\"ready\" | \"loading\" | \"error\"",
+          "default": "\"ready\"",
+          "required": false,
+          "doc": "Loading keeps old rows visible, dimmed"
+        },
+        {
+          "name": "errorText",
+          "type": "string",
+          "default": "\"This list did not load.\"",
+          "required": false,
+          "doc": "Message for the error state"
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "default": "",
+          "required": false,
+          "doc": "Adds a Try again button"
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "default": "\"Nothing here yet.\"",
+          "required": false,
+          "doc": "Shown with no rows"
+        },
+        {
+          "name": "toolbar",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Right side of the title line"
+        },
+        {
+          "name": "narrowBelow",
+          "type": "number",
+          "default": "560",
+          "required": false,
+          "doc": "Container width that switches to the list"
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "default": "",
+          "required": false,
+          "doc": "Scroll inside, with the header held in place"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
       ]
     },
-    "tilt-card": {
-      "title": "Tilt Card",
-      "category": "interaction",
-      "description": "A 3D card that tilts toward the pointer with an optional moving glare. Flat and static for reduced-motion users.",
+    "line-chart": {
+      "title": "Line Chart",
+      "category": "data",
+      "description": "A time series you read by moving over it. Drag, use two fingers or hold Shift to compare two moments. Gaps in the data stay gaps, axis ticks land on round values and clock times, and screen readers get the full table.",
       "tags": [
-        "interaction",
-        "card",
-        "3d",
-        "tilt",
-        "glare"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "click-spark": {
-      "title": "Click Spark",
-      "category": "interaction",
-      "description": "Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.",
-      "tags": [
-        "interaction",
-        "click",
-        "spark",
-        "canvas"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "dot-grid": {
-      "title": "Dot Grid",
-      "category": "interaction",
-      "description": "An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.",
-      "tags": [
-        "interaction",
-        "background",
-        "canvas",
-        "pointer"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "star-border": {
-      "title": "Star Border",
-      "category": "components",
-      "description": "Two soft glints travel continuously around the border of any element. Pure CSS.",
-      "tags": [
-        "components",
-        "button",
-        "border",
-        "css"
+        "chart",
+        "time series",
+        "scrub",
+        "compare",
+        "svg"
       ],
       "dependencies": [],
       "uses": [
         "utils"
+      ],
+      "keyboard": "Arrow keys move one reading, Page Up and Page Down a tenth of the chart, Home and End to the ends. Shift extends a comparison, Escape ends it.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "What the chart shows"
+        },
+        {
+          "name": "x",
+          "type": "(Date | number)[]",
+          "default": "",
+          "required": true,
+          "doc": "Shared x values, ascending"
+        },
+        {
+          "name": "series",
+          "type": "LineSeries[]",
+          "default": "",
+          "required": true,
+          "doc": "id, label, values (null for a gap), color, dashed"
+        },
+        {
+          "name": "areaUnder",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Id of the line to fill under. Starts the y axis at zero"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": "240",
+          "required": false,
+          "doc": "Plot height in px"
+        },
+        {
+          "name": "curve",
+          "type": "\"linear\" | \"smooth\"",
+          "default": "\"linear\"",
+          "required": false,
+          "doc": "The smooth curve never overshoots the data"
+        },
+        {
+          "name": "yDomain",
+          "type": "[number, number]",
+          "default": "",
+          "required": false,
+          "doc": "Limits the y axis must include"
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions",
+          "default": "",
+          "required": false,
+          "doc": "Number format"
+        },
+        {
+          "name": "formatX",
+          "type": "(x) => string",
+          "default": "",
+          "required": false,
+          "doc": "Readout format for x"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "\"en-US\"",
+          "required": false,
+          "doc": "Locale"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "default": "\"UTC\"",
+          "required": false,
+          "doc": "Time zone for dates"
+        },
+        {
+          "name": "onScrub",
+          "type": "(index: number | null) => void",
+          "default": "",
+          "required": false,
+          "doc": "Index under the crosshair"
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Time\"",
+          "required": false,
+          "doc": "Header of the x column in the table"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
       ]
     },
-    "dock": {
-      "title": "Dock",
-      "category": "components",
-      "description": "A macOS-style magnifying dock; items swell based on pointer distance. Renders as a toolbar.",
+    "image-compare": {
+      "title": "Image Compare",
+      "category": "data",
+      "description": "Two versions of a picture and a divider to pull across them. Drag, tap or use the arrow keys. Labels fade out as the divider reaches them.",
       "tags": [
-        "components",
-        "dock",
-        "magnify",
-        "nav"
+        "before after",
+        "compare",
+        "slider",
+        "image"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
-      ]
-    },
-    "marquee": {
-      "title": "Marquee",
-      "category": "components",
-      "description": "A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.",
-      "tags": [
-        "components",
-        "marquee",
-        "scroll",
-        "css"
       ],
-      "dependencies": [],
-      "uses": [
-        "utils"
+      "keyboard": "Arrow keys move 1, with Shift 10, Page Up and Page Down 10, Home and End to the edges.",
+      "props": [
+        {
+          "name": "before / after",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Any two elements that fill the frame. Required."
+        },
+        {
+          "name": "beforeLabel / afterLabel",
+          "type": "string",
+          "default": "\"Before\" / \"After\"",
+          "required": false,
+          "doc": "Labels in the corners."
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "number, number, (value) => void",
+          "default": "50",
+          "required": false,
+          "doc": "How much of before shows, 0 to 100. Double click the divider to return to the default."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "required": false,
+          "doc": "Direction the divider moves in."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Compare\"",
+          "required": false,
+          "doc": "Name of the slider for screen readers."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Posts the position with a form."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Turns it off."
+        }
       ]
     },
-    "variable-proximity": {
-      "title": "Variable Proximity",
-      "category": "text",
-      "description": "Every letter's variable-font axes (weight, width, optical size, slant, or any custom axis) interpolate based on pointer distance. Fully configurable axes, radius, and falloff curve. Needs a variable font.",
+    "split-text": {
+      "title": "Split Text",
+      "category": "type",
+      "description": "A headline that rises into place from behind each line. The real text stays in the page, so wrapping, kerning, selection and find stay native, and nothing is left over when it ends.",
       "tags": [
         "text",
-        "variable-font",
-        "proximity",
-        "pointer",
-        "customizable"
+        "headline",
+        "reveal",
+        "animation"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
-      ]
-    },
-    "magnetic-text": {
-      "title": "Magnetic Text",
-      "category": "text",
-      "description": "Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.",
-      "tags": [
-        "text",
-        "magnetic",
-        "spring",
-        "pointer",
-        "physics"
       ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "gravity-text": {
-      "title": "Gravity Text",
-      "category": "text",
-      "description": "Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.",
-      "tags": [
-        "text",
-        "gravity",
-        "physics",
-        "bounce",
-        "interactive"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "elastic-text": {
-      "title": "Elastic Text",
-      "category": "text",
-      "description": "Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.",
-      "tags": [
-        "text",
-        "elastic",
-        "jelly",
-        "spring",
-        "physics"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "scramble-text": {
-      "title": "Scramble Text",
-      "category": "text",
-      "description": "Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.",
-      "tags": [
-        "text",
-        "scramble",
-        "decode",
-        "terminal",
-        "customizable"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "spring-mesh": {
-      "title": "Spring Mesh",
-      "category": "physics",
-      "description": "An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.",
-      "tags": [
-        "physics",
-        "spring",
-        "mesh",
-        "canvas",
-        "interactive"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "cloth": {
-      "title": "Cloth",
-      "category": "physics",
-      "description": "A real verlet-integrated fabric hanging from a pinned top edge under gravity. Grab any point and it folds, swings, and settles like cloth.",
-      "tags": [
-        "physics",
-        "verlet",
-        "cloth",
-        "drag",
-        "canvas"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "metaballs": {
-      "title": "Metaballs",
-      "category": "physics",
-      "description": "A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.",
-      "tags": [
-        "physics",
-        "fluid",
-        "gooey",
-        "metaballs",
-        "pointer"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "holographic-card": {
-      "title": "Holographic Card",
-      "category": "interaction",
-      "description": "An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.",
-      "tags": [
-        "interaction",
-        "card",
-        "holographic",
-        "foil",
-        "3d"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
+      "keyboard": "Not focusable. It is text.",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "The text"
+        },
+        {
+          "name": "by",
+          "type": "\"chars\" | \"words\" | \"lines\"",
+          "default": "\"words\"",
+          "required": false,
+          "doc": "What moves as one piece"
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": "0.014 / 0.035 / 0.09",
+          "required": false,
+          "doc": "Seconds between pieces, by chars, words or lines"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "0.8",
+          "required": false,
+          "doc": "Seconds each piece takes"
+        },
+        {
+          "name": "once",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Play only the first time in view"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Travel in px with a fade, instead of a full rise"
+        },
+        {
+          "name": "startOnView",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Wait until scrolled into view"
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "default": "\"p\"",
+          "required": false,
+          "doc": "Element to render"
+        },
+        {
+          "name": "onRevealed",
+          "type": "() => void",
+          "default": "",
+          "required": false,
+          "doc": "Called when the last piece lands"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
       ]
     },
     "text-reveal": {
       "title": "Text Reveal",
-      "category": "text",
-      "description": "Words brighten one after another as the block scrolls through the viewport \u2014 a scroll-linked reading spotlight. Configurable dim/lit colors and edge softness.",
+      "category": "type",
+      "description": "A passage that darkens word by word in step with scrolling, one line of travel for one line of text. Words ahead stay readable. Works in the page or in any scroll container.",
       "tags": [
         "text",
         "scroll",
-        "reveal",
         "reading"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Not focusable. Give your own scroll container a tabindex.",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "The passage"
+        },
+        {
+          "name": "dimColor",
+          "type": "string",
+          "default": "var(--ro-muted)",
+          "required": false,
+          "doc": "Colour of words ahead"
+        },
+        {
+          "name": "litColor",
+          "type": "string",
+          "default": "var(--ro-fg)",
+          "required": false,
+          "doc": "Colour of words reached"
+        },
+        {
+          "name": "softness",
+          "type": "number",
+          "default": "4",
+          "required": false,
+          "doc": "Length of the soft edge, in words"
+        },
+        {
+          "name": "readAt",
+          "type": "number",
+          "default": "0.6",
+          "required": false,
+          "doc": "Reading height in the scroll area, 0 top to 1 bottom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
       ]
     },
-    "rope": {
-      "title": "Rope",
-      "category": "physics",
-      "description": "A verlet-integrated rope hangs from a fixed anchor \u2014 grab it, drag it, and watch it swing and settle under gravity.",
+    "variable-proximity": {
+      "title": "Variable Proximity",
+      "category": "type",
+      "description": "Letters gain weight near the pointer while the line keeps its exact length. Follows a finger, and inside a link or button keyboard focus runs the weight across once. Needs a variable font.",
       "tags": [
+        "text",
+        "variable font",
+        "hover",
+        "weight"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Not focusable by itself. Inside a link or button, focus plays one sweep.",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "",
+          "required": true,
+          "doc": "The text"
+        },
+        {
+          "name": "fromFontVariationSettings",
+          "type": "string",
+          "default": "\"'wght' 400, 'opsz' 9\"",
+          "required": false,
+          "doc": "Axes at rest"
+        },
+        {
+          "name": "toFontVariationSettings",
+          "type": "string",
+          "default": "\"'wght' 900, 'opsz' 40\"",
+          "required": false,
+          "doc": "Axes under the pointer"
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": "120",
+          "required": false,
+          "doc": "Reach in px"
+        },
+        {
+          "name": "falloff",
+          "type": "\"linear\" | \"gaussian\" | \"exponential\"",
+          "default": "\"gaussian\"",
+          "required": false,
+          "doc": "How the effect fades"
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "default": "\"span\"",
+          "required": false,
+          "doc": "Element to render"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Extra classes"
+        }
+      ]
+    },
+    "cloth": {
+      "title": "Cloth",
+      "category": "object",
+      "description": "A hemmed piece of linen pinned to the wall. Pull it by any corner: a verlet simulation moves a lit mesh with woven texture, shadows in its folds and a matching shadow on the wall. Takes a picture as a print.",
+      "tags": [
+        "cloth",
+        "fabric",
+        "webgl",
         "physics",
-        "verlet",
-        "canvas",
+        "print",
         "drag"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
-      ]
-    },
-    "pendulum-wave": {
-      "title": "Pendulum Wave",
-      "category": "physics",
-      "description": "A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.",
-      "tags": [
-        "physics",
-        "pendulum",
-        "wave",
-        "canvas"
       ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "newtons-cradle": {
-      "title": "Newton's Cradle",
-      "category": "physics",
-      "description": "An interactive Newton's cradle \u2014 pull an end ball back, release, and momentum transfers through the row to fling the far ball out.",
-      "tags": [
-        "physics",
-        "collision",
-        "momentum",
-        "canvas"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
+      "keyboard": "Enter or Space shakes it, arrow keys tug it",
+      "props": [
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"#e2d8c6\"",
+          "required": false,
+          "doc": "Colour of the yarn"
+        },
+        {
+          "name": "print",
+          "type": "string | HTMLImageElement | HTMLCanvasElement",
+          "default": "",
+          "required": false,
+          "doc": "Picture printed on the fabric; white stays plain"
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "default": "from print or container",
+          "required": false,
+          "doc": "Width divided by height"
+        },
+        {
+          "name": "pins",
+          "type": "number",
+          "default": "4",
+          "required": false,
+          "doc": "Brass pins along the top edge"
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "default": "52",
+          "required": false,
+          "doc": "Simulation points across"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": "38",
+          "required": false,
+          "doc": "Simulation points down"
+        },
+        {
+          "name": "gravity",
+          "type": "number",
+          "default": "0.4",
+          "required": false,
+          "doc": "Weight of the fabric"
+        },
+        {
+          "name": "iterations",
+          "type": "number",
+          "default": "9",
+          "required": false,
+          "doc": "Constraint passes; more is stiffer"
+        },
+        {
+          "name": "damping",
+          "type": "number",
+          "default": "0.985",
+          "required": false,
+          "doc": "Velocity kept per step"
+        },
+        {
+          "name": "dragRadius",
+          "type": "number",
+          "default": "44",
+          "required": false,
+          "doc": "How near the cloth a press must land, in px"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"A piece of cloth pinned to the wall\"",
+          "required": false,
+          "doc": "Accessible name"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the canvas"
+        }
       ]
     },
     "water-ripple": {
       "title": "Water Ripple",
-      "category": "physics",
-      "description": "A height-field water surface where pointer input spawns ripples that spread, reflect off edges, and shade from the local height gradient.",
+      "category": "object",
+      "description": "Shallow water over tiles, stone or your own picture. Drops fall where you touch; ripples bend the floor, focus sunlight into caustics on it and catch the sun.",
       "tags": [
-        "physics",
         "water",
         "ripple",
-        "canvas"
+        "caustics",
+        "webgl",
+        "refraction",
+        "touch"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Enter or Space lets a drop fall",
+      "props": [
+        {
+          "name": "floor",
+          "type": "\"tiles\" | \"stone\" | string | HTMLImageElement | HTMLCanvasElement",
+          "default": "\"tiles\"",
+          "required": false,
+          "doc": "What lies on the bottom"
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "default": "0.42",
+          "required": false,
+          "doc": "Depth of the water, 0.1 to 1"
+        },
+        {
+          "name": "breeze",
+          "type": "number",
+          "default": "0.4",
+          "required": false,
+          "doc": "Idle movement; at 0 the water goes still and stops drawing"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"#bfe3df\"",
+          "required": false,
+          "doc": "Colour the water gives white light"
+        },
+        {
+          "name": "damping",
+          "type": "number",
+          "default": "0.985",
+          "required": false,
+          "doc": "How long ripples last"
+        },
+        {
+          "name": "cell",
+          "type": "number",
+          "default": "4",
+          "required": false,
+          "doc": "Simulation cell in px"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"A shallow pool of water\"",
+          "required": false,
+          "doc": "Accessible name"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the canvas"
+        }
       ]
     },
-    "gravity-wells": {
-      "title": "Gravity Wells",
-      "category": "physics",
-      "description": "Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.",
+    "newtons-cradle": {
+      "title": "Newton's Cradle",
+      "category": "object",
+      "description": "Ray-traced steel balls on thin wires over a walnut base. Lift one to four and the same number leaves the other side, with slow natural damping and an optional click.",
       "tags": [
+        "newton",
+        "cradle",
         "physics",
-        "particles",
-        "gravity",
-        "trails"
+        "webgl",
+        "steel",
+        "sound"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "1 to 7 lifts that many balls, left and right arrows pick the side, Escape stops",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": "5",
+          "required": false,
+          "doc": "Number of balls, 2 to 8"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"#eceef0\"",
+          "required": false,
+          "doc": "Tint of the steel"
+        },
+        {
+          "name": "ballRadius",
+          "type": "number",
+          "default": "fits the container",
+          "required": false,
+          "doc": "Ball radius in px"
+        },
+        {
+          "name": "bounce",
+          "type": "number",
+          "default": "0.992",
+          "required": false,
+          "doc": "Speed kept at each knock"
+        },
+        {
+          "name": "sound",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Quiet click at each knock"
+        },
+        {
+          "name": "onKnock",
+          "type": "(strength: number) => void",
+          "default": "",
+          "required": false,
+          "doc": "Called at every knock, 0 to 1"
+        },
+        {
+          "name": "ref",
+          "type": "NewtonsCradleHandle",
+          "default": "",
+          "required": false,
+          "doc": "lift(balls, side) and stop()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Newton's cradle\"",
+          "required": false,
+          "doc": "Accessible name"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the canvas"
+        }
       ]
     },
-    "magnetic-field": {
-      "title": "Magnetic Field",
-      "category": "physics",
-      "description": "A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.",
+    "dial": {
+      "title": "Dial",
+      "category": "object",
+      "description": "A machined knob with a printed scale. Turn it by the rim or drag up and down, hold Shift for a tenth of the speed, feel the detents, double-click to reset. Aluminium, black or brass, on a plain 2D canvas.",
       "tags": [
-        "physics",
-        "magnetism",
-        "field",
-        "filings"
+        "dial",
+        "knob",
+        "rotary",
+        "slider",
+        "input",
+        "detent"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Arrows step, Shift+arrows fine step, Page Up and Down, Home, End, Backspace resets",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Value, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "default": "min",
+          "required": false,
+          "doc": "Starting value and where double-click returns to"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "default": "",
+          "required": false,
+          "doc": "While it turns"
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number) => void",
+          "default": "",
+          "required": false,
+          "doc": "When the hand lets go or a key is pressed"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "required": false,
+          "doc": "Lowest value"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "required": false,
+          "doc": "Highest value"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "required": false,
+          "doc": "Distance between positions"
+        },
+        {
+          "name": "fineStep",
+          "type": "number",
+          "default": "step / 10",
+          "required": false,
+          "doc": "Step with Shift held"
+        },
+        {
+          "name": "detents",
+          "type": "boolean | number[]",
+          "default": "false",
+          "required": false,
+          "doc": "Click into every step, or catch at a list of values"
+        },
+        {
+          "name": "marks",
+          "type": "{ value, label? }[]",
+          "default": "min and max",
+          "required": false,
+          "doc": "Printed scale"
+        },
+        {
+          "name": "ticks",
+          "type": "number",
+          "default": "one per step, at most 50",
+          "required": false,
+          "doc": "Small ticks"
+        },
+        {
+          "name": "sweep",
+          "type": "number",
+          "default": "280",
+          "required": false,
+          "doc": "Degrees between the end stops"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "128",
+          "required": false,
+          "doc": "Knob diameter in px"
+        },
+        {
+          "name": "finish",
+          "type": "\"aluminium\" | \"black\" | \"brass\"",
+          "default": "\"aluminium\"",
+          "required": false,
+          "doc": "Metal"
+        },
+        {
+          "name": "light",
+          "type": "\"fixed\" | \"pointer\"",
+          "default": "\"fixed\"",
+          "required": false,
+          "doc": "Whether the highlight follows the mouse"
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "default": "",
+          "required": false,
+          "doc": "Spoken value"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Turns it off"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Form field name"
+        }
       ]
     },
-    "soft-body": {
-      "title": "Soft Body",
-      "category": "physics",
-      "description": "A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.",
+    "tilt-card": {
+      "title": "Tilt Card",
+      "category": "object",
+      "description": "A printed card with real tooth, thickness and foil. The light stays put while the card tilts, so embossing and metal catch it, and the shadow is the card's own outline on the table. Children stay ordinary HTML.",
       "tags": [
-        "physics",
-        "soft-body",
-        "springs",
-        "canvas"
+        "card",
+        "tilt",
+        "paper",
+        "foil",
+        "emboss",
+        "ticket",
+        "webgl"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Decorative; focusable children behave as usual",
+      "props": [
+        {
+          "name": "max",
+          "type": "number",
+          "default": "12",
+          "required": false,
+          "doc": "Greatest tilt in degrees"
+        },
+        {
+          "name": "glare",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Light the surface as it moves"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "default": "1.02",
+          "required": false,
+          "doc": "Size while picked up"
+        },
+        {
+          "name": "material",
+          "type": "\"paper\" | \"gloss\"",
+          "default": "\"paper\"",
+          "required": false,
+          "doc": "Surface of the stock"
+        },
+        {
+          "name": "relief",
+          "type": "string | HTMLImageElement | HTMLCanvasElement",
+          "default": "",
+          "required": false,
+          "doc": "Artwork pressed into the card; opaque parts stand proud"
+        },
+        {
+          "name": "foil",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Colour of metal foil over the relief"
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "default": "2.5",
+          "required": false,
+          "doc": "Thickness in px"
+        },
+        {
+          "name": "edge",
+          "type": "string",
+          "default": "darker surface",
+          "required": false,
+          "doc": "Colour of the cut edge"
+        },
+        {
+          "name": "wrapperClassName",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the outer box"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the card face"
+        }
       ]
     },
-    "plucked-string": {
-      "title": "Plucked String",
-      "category": "physics",
-      "description": "A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.",
+    "circular-gallery": {
+      "title": "Circular Gallery",
+      "category": "object",
+      "description": "Prints standing on a turntable. Drag, flick or use the arrows; it glides to a stop with one facing you, while the rest soften and dim toward the back.",
       "tags": [
-        "physics",
-        "string",
-        "wave",
-        "canvas"
+        "gallery",
+        "carousel",
+        "turntable",
+        "3d",
+        "drag",
+        "listbox"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "Arrows turn it, Home and End jump, Enter or Space opens the front item",
+      "props": [
+        {
+          "name": "items",
+          "type": "CircularGalleryItem[]",
+          "default": "[]",
+          "required": false,
+          "doc": "src, alt, label and optional detail"
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": "260",
+          "required": false,
+          "doc": "Distance from the middle in px; grows if items would touch"
+        },
+        {
+          "name": "itemWidth",
+          "type": "number",
+          "default": "160",
+          "required": false,
+          "doc": "Item width in px"
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "default": "itemWidth * 1.32",
+          "required": false,
+          "doc": "Item height in px"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": "",
+          "required": false,
+          "doc": "Front item, controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "default": "0",
+          "required": false,
+          "doc": "Front item to begin with"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(index: number) => void",
+          "default": "",
+          "required": false,
+          "doc": "A different item came to the front"
+        },
+        {
+          "name": "onSelect",
+          "type": "(index: number, item) => void",
+          "default": "",
+          "required": false,
+          "doc": "The front item was opened"
+        },
+        {
+          "name": "snap",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "doc": "Always stop on an item"
+        },
+        {
+          "name": "friction",
+          "type": "number",
+          "default": "0.94",
+          "required": false,
+          "doc": "How freely it spins, 0.5 to 0.99"
+        },
+        {
+          "name": "autoRotate",
+          "type": "number",
+          "default": "0",
+          "required": false,
+          "doc": "Idle turn in degrees a second"
+        },
+        {
+          "name": "renderItem",
+          "type": "(item, index) => ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Draw items yourself"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Classes for the outer box"
+        }
       ]
     },
-    "falling-sand": {
-      "title": "Falling Sand",
-      "category": "physics",
-      "description": "A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.",
+    "dock": {
+      "title": "Dock",
+      "category": "object",
+      "description": "A row of icons that swells under the pointer. The resting layout never changes, so neighbours glide apart without jitter. Labels on hover and focus, a lamp under anything that is open.",
       "tags": [
-        "physics",
-        "cellular-automaton",
-        "sand",
-        "canvas"
+        "dock",
+        "toolbar",
+        "launcher",
+        "magnify",
+        "spring"
       ],
       "dependencies": [],
       "uses": [
         "utils",
         "use-prefers-reduced-motion"
+      ],
+      "keyboard": "One Tab stop. Left and Right move along, Home and End jump to the ends, Enter or Space opens.",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "default": "48",
+          "required": false,
+          "doc": "Resting item size in px. Shrinks by itself in a narrow parent."
+        },
+        {
+          "name": "magnify",
+          "type": "number",
+          "default": "80",
+          "required": false,
+          "doc": "Largest size under the pointer, in px."
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "default": "120",
+          "required": false,
+          "doc": "How far from the pointer items still grow, in px."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Dock\"",
+          "required": false,
+          "doc": "Name of the toolbar."
+        },
+        {
+          "name": "DockItem: label",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Name shown above the icon and read aloud. Required."
+        },
+        {
+          "name": "DockItem: icon",
+          "type": "ReactNode",
+          "default": "",
+          "required": false,
+          "doc": "Artwork that fills the tile. Required."
+        },
+        {
+          "name": "DockItem: running",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "doc": "Lights the lamp."
+        },
+        {
+          "name": "DockItem: runningLabel",
+          "type": "string",
+          "default": "\"open\"",
+          "required": false,
+          "doc": "Said after the label when the lamp is on."
+        },
+        {
+          "name": "DockItem: onClick / href",
+          "type": "function, string",
+          "default": "",
+          "required": false,
+          "doc": "What it does. href renders a link."
+        },
+        {
+          "name": "DockTile: from / to",
+          "type": "string",
+          "default": "",
+          "required": false,
+          "doc": "Top and bottom colour of a blank lit tile to draw on, 64 by 64."
+        },
+        {
+          "name": "DockSeparator",
+          "type": "component",
+          "default": "",
+          "required": false,
+          "doc": "A thin rule between groups."
+        }
       ]
     },
     "liquid-metal": {
@@ -590,7 +2497,7 @@
     "halftone-gradient": {
       "title": "Halftone Gradient",
       "category": "shader",
-      "description": "A drifting multi-stop gradient rendered through a print screen \u2014 either angled per-channel dots with radius proportional to the square root of tone, or a computed 4x4 ordered Bayer matrix. The screen opens up under the pointer.",
+      "description": "A drifting multi-stop gradient rendered through a print screen — either angled per-channel dots with radius proportional to the square root of tone, or a computed 4x4 ordered Bayer matrix. The screen opens up under the pointer.",
       "tags": [
         "shader",
         "webgl",
@@ -640,239 +2547,6 @@
         "use-shader"
       ]
     },
-    "inertia-cursor": {
-      "title": "Inertia Cursor",
-      "category": "cursor",
-      "description": "Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.",
-      "tags": [
-        "cursor",
-        "pointer",
-        "spring",
-        "blend"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "elastic-cursor": {
-      "title": "Elastic Cursor",
-      "category": "cursor",
-      "description": "A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.",
-      "tags": [
-        "cursor",
-        "pointer",
-        "goo",
-        "elastic",
-        "svg"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "image-trail": {
-      "title": "Image Trail",
-      "category": "cursor",
-      "description": "Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.",
-      "tags": [
-        "cursor",
-        "pointer",
-        "trail",
-        "images",
-        "hover"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "pixel-trail": {
-      "title": "Pixel Trail",
-      "category": "cursor",
-      "description": "A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.",
-      "tags": [
-        "cursor",
-        "pointer",
-        "canvas",
-        "pixels",
-        "trail"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "crosshair": {
-      "title": "Crosshair",
-      "category": "cursor",
-      "description": "A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.",
-      "tags": [
-        "cursor",
-        "pointer",
-        "crosshair",
-        "snapping",
-        "instrument"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "scroll-stack": {
-      "title": "Scroll Stack",
-      "category": "scroll",
-      "description": "Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.",
-      "tags": [
-        "scroll",
-        "sticky",
-        "cards",
-        "stack"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "scroll-velocity": {
-      "title": "Scroll Velocity",
-      "category": "scroll",
-      "description": "A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.",
-      "tags": [
-        "scroll",
-        "velocity",
-        "marquee",
-        "skew"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "parallax-layers": {
-      "title": "Parallax Layers",
-      "category": "scroll",
-      "description": "Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.",
-      "tags": [
-        "scroll",
-        "parallax",
-        "depth",
-        "layers"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "scroll-scene": {
-      "title": "Scroll Scene",
-      "category": "scroll",
-      "description": "Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.",
-      "tags": [
-        "scroll",
-        "pin",
-        "scrub",
-        "progress",
-        "render-prop"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "card-swap": {
-      "title": "Card Swap",
-      "category": "components",
-      "description": "A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.",
-      "tags": [
-        "components",
-        "cards",
-        "3d",
-        "carousel"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "gooey-nav": {
-      "title": "Gooey Nav",
-      "category": "components",
-      "description": "A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.",
-      "tags": [
-        "components",
-        "nav",
-        "goo",
-        "svg",
-        "tabs"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "bento-grid": {
-      "title": "Bento Grid",
-      "category": "components",
-      "description": "A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.",
-      "tags": [
-        "components",
-        "bento",
-        "grid",
-        "spotlight",
-        "tilt"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "elastic-slider": {
-      "title": "Elastic Slider",
-      "category": "components",
-      "description": "A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.",
-      "tags": [
-        "components",
-        "slider",
-        "input",
-        "elastic",
-        "a11y"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
-    "circular-gallery": {
-      "title": "Circular Gallery",
-      "category": "components",
-      "description": "Items arranged around a horizontal cylinder that you drag to spin, with inertia on release and optional snapping to the nearest item. Drag is converted through arc length so tracking is one-to-one at any radius, and items past the horizon dim and stop taking pointer events.",
-      "tags": [
-        "components",
-        "gallery",
-        "carousel",
-        "3d",
-        "drag"
-      ],
-      "dependencies": [],
-      "uses": [
-        "utils",
-        "use-prefers-reduced-motion"
-      ]
-    },
     "refracted-glass": {
       "title": "Refracted Glass",
       "category": "shader",
@@ -894,7 +2568,7 @@
     "brushed-metal": {
       "title": "Brushed Metal",
       "category": "shader",
-      "description": "Machined metal, still and precise \u2014 the opposite register to liquid-metal's flow. An anisotropic GGX lobe with Smith-correlated shadowing runs over a brush-direction field, so the highlight stretches perpendicular to the grain. Linear or radial (engine-turned) finishes.",
+      "description": "Machined metal, still and precise — the opposite register to liquid-metal's flow. An anisotropic GGX lobe with Smith-correlated shadowing runs over a brush-direction field, so the highlight stretches perpendicular to the grain. Linear or radial (engine-turned) finishes.",
       "tags": [
         "shader",
         "webgl",
@@ -910,7 +2584,7 @@
       ]
     },
     "moire-weave": {
-      "title": "Moir\u00e9 Weave",
+      "title": "Moiré Weave",
       "category": "shader",
       "description": "Two rigid lattices at a small relative angle, beating against each other at their true difference frequency. Every cosine is band-limited by an exact box filter, so the pattern dissolves into its own mean grey as the period approaches two pixels instead of aliasing into noise.",
       "tags": [
@@ -948,7 +2622,7 @@
     "translucent-wax": {
       "title": "Translucent Wax",
       "category": "shader",
-      "description": "Light travelling through a solid rather than off it: a back-lit slab of banded stone. The interior light path is marched to accumulate thickness, attenuated by Beer\u2013Lambert with wrapped diffuse and a forward-scatter lobe, so the ground edge glows and the body goes deep.",
+      "description": "Light travelling through a solid rather than off it: a back-lit slab of banded stone. The interior light path is marched to accumulate thickness, attenuated by Beer–Lambert with wrapped diffuse and a forward-scatter lobe, so the ground edge glows and the body goes deep.",
       "tags": [
         "shader",
         "webgl",
@@ -966,7 +2640,7 @@
     "diffraction-grating": {
       "title": "Diffraction Grating",
       "category": "shader",
-      "description": "The optics behind a CD surface: the grating equation places spectral orders by solving d\u00b7sin\u03b8 = m\u03bb for wavelength per order, giving sharp rainbow lines rather than broad fringes. Higher orders are dimmer and wash toward white, over a band-limited pressed ruling.",
+      "description": "The optics behind a CD surface: the grating equation places spectral orders by solving d·sinθ = mλ for wavelength per order, giving sharp rainbow lines rather than broad fringes. Higher orders are dimmer and wash toward white, over a band-limited pressed ruling.",
       "tags": [
         "shader",
         "webgl",
@@ -980,6 +2654,627 @@
         "utils",
         "use-shader"
       ]
+    },
+    "shiny-text": {
+      "title": "Shiny Text",
+      "category": "text",
+      "description": "A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.",
+      "tags": [
+        "text",
+        "shine",
+        "css"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils"
+      ],
+      "shelf": "classic"
+    },
+    "gradient-text": {
+      "title": "Gradient Text",
+      "category": "text",
+      "description": "An animated multi-stop gradient flows through the text. Pure CSS.",
+      "tags": [
+        "text",
+        "gradient",
+        "css"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils"
+      ],
+      "shelf": "classic"
+    },
+    "count-up": {
+      "title": "Count Up",
+      "category": "text",
+      "description": "Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.",
+      "tags": [
+        "text",
+        "number",
+        "counter",
+        "scroll"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "magnetic": {
+      "title": "Magnetic",
+      "category": "interaction",
+      "description": "Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.",
+      "tags": [
+        "interaction",
+        "pointer",
+        "magnetic",
+        "hover"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "spotlight-card": {
+      "title": "Spotlight Card",
+      "category": "interaction",
+      "description": "A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.",
+      "tags": [
+        "interaction",
+        "card",
+        "spotlight",
+        "pointer"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "click-spark": {
+      "title": "Click Spark",
+      "category": "interaction",
+      "description": "Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.",
+      "tags": [
+        "interaction",
+        "click",
+        "spark",
+        "canvas"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "dot-grid": {
+      "title": "Dot Grid",
+      "category": "interaction",
+      "description": "An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.",
+      "tags": [
+        "interaction",
+        "background",
+        "canvas",
+        "pointer"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "star-border": {
+      "title": "Star Border",
+      "category": "components",
+      "description": "Two soft glints travel continuously around the border of any element. Pure CSS.",
+      "tags": [
+        "components",
+        "button",
+        "border",
+        "css"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils"
+      ],
+      "shelf": "classic"
+    },
+    "marquee": {
+      "title": "Marquee",
+      "category": "components",
+      "description": "A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.",
+      "tags": [
+        "components",
+        "marquee",
+        "scroll",
+        "css"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils"
+      ],
+      "shelf": "classic"
+    },
+    "magnetic-text": {
+      "title": "Magnetic Text",
+      "category": "text",
+      "description": "Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.",
+      "tags": [
+        "text",
+        "magnetic",
+        "spring",
+        "pointer",
+        "physics"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "gravity-text": {
+      "title": "Gravity Text",
+      "category": "text",
+      "description": "Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.",
+      "tags": [
+        "text",
+        "gravity",
+        "physics",
+        "bounce",
+        "interactive"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "elastic-text": {
+      "title": "Elastic Text",
+      "category": "text",
+      "description": "Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.",
+      "tags": [
+        "text",
+        "elastic",
+        "jelly",
+        "spring",
+        "physics"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "scramble-text": {
+      "title": "Scramble Text",
+      "category": "text",
+      "description": "Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.",
+      "tags": [
+        "text",
+        "scramble",
+        "decode",
+        "terminal",
+        "customizable"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "spring-mesh": {
+      "title": "Spring Mesh",
+      "category": "physics",
+      "description": "An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.",
+      "tags": [
+        "physics",
+        "spring",
+        "mesh",
+        "canvas",
+        "interactive"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "metaballs": {
+      "title": "Metaballs",
+      "category": "physics",
+      "description": "A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.",
+      "tags": [
+        "physics",
+        "fluid",
+        "gooey",
+        "metaballs",
+        "pointer"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "holographic-card": {
+      "title": "Holographic Card",
+      "category": "interaction",
+      "description": "An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.",
+      "tags": [
+        "interaction",
+        "card",
+        "holographic",
+        "foil",
+        "3d"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "rope": {
+      "title": "Rope",
+      "category": "physics",
+      "description": "A verlet-integrated rope hangs from a fixed anchor — grab it, drag it, and watch it swing and settle under gravity.",
+      "tags": [
+        "physics",
+        "verlet",
+        "canvas",
+        "drag"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "pendulum-wave": {
+      "title": "Pendulum Wave",
+      "category": "physics",
+      "description": "A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.",
+      "tags": [
+        "physics",
+        "pendulum",
+        "wave",
+        "canvas"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "gravity-wells": {
+      "title": "Gravity Wells",
+      "category": "physics",
+      "description": "Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.",
+      "tags": [
+        "physics",
+        "particles",
+        "gravity",
+        "trails"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "magnetic-field": {
+      "title": "Magnetic Field",
+      "category": "physics",
+      "description": "A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.",
+      "tags": [
+        "physics",
+        "magnetism",
+        "field",
+        "filings"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "soft-body": {
+      "title": "Soft Body",
+      "category": "physics",
+      "description": "A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.",
+      "tags": [
+        "physics",
+        "soft-body",
+        "springs",
+        "canvas"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "plucked-string": {
+      "title": "Plucked String",
+      "category": "physics",
+      "description": "A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.",
+      "tags": [
+        "physics",
+        "string",
+        "wave",
+        "canvas"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "falling-sand": {
+      "title": "Falling Sand",
+      "category": "physics",
+      "description": "A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.",
+      "tags": [
+        "physics",
+        "cellular-automaton",
+        "sand",
+        "canvas"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "inertia-cursor": {
+      "title": "Inertia Cursor",
+      "category": "cursor",
+      "description": "Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.",
+      "tags": [
+        "cursor",
+        "pointer",
+        "spring",
+        "blend"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "elastic-cursor": {
+      "title": "Elastic Cursor",
+      "category": "cursor",
+      "description": "A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.",
+      "tags": [
+        "cursor",
+        "pointer",
+        "goo",
+        "elastic",
+        "svg"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "image-trail": {
+      "title": "Image Trail",
+      "category": "cursor",
+      "description": "Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.",
+      "tags": [
+        "cursor",
+        "pointer",
+        "trail",
+        "images",
+        "hover"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "pixel-trail": {
+      "title": "Pixel Trail",
+      "category": "cursor",
+      "description": "A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.",
+      "tags": [
+        "cursor",
+        "pointer",
+        "canvas",
+        "pixels",
+        "trail"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "crosshair": {
+      "title": "Crosshair",
+      "category": "cursor",
+      "description": "A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.",
+      "tags": [
+        "cursor",
+        "pointer",
+        "crosshair",
+        "snapping",
+        "instrument"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "scroll-stack": {
+      "title": "Scroll Stack",
+      "category": "scroll",
+      "description": "Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.",
+      "tags": [
+        "scroll",
+        "sticky",
+        "cards",
+        "stack"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "scroll-velocity": {
+      "title": "Scroll Velocity",
+      "category": "scroll",
+      "description": "A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.",
+      "tags": [
+        "scroll",
+        "velocity",
+        "marquee",
+        "skew"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "parallax-layers": {
+      "title": "Parallax Layers",
+      "category": "scroll",
+      "description": "Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.",
+      "tags": [
+        "scroll",
+        "parallax",
+        "depth",
+        "layers"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "scroll-scene": {
+      "title": "Scroll Scene",
+      "category": "scroll",
+      "description": "Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.",
+      "tags": [
+        "scroll",
+        "pin",
+        "scrub",
+        "progress",
+        "render-prop"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "card-swap": {
+      "title": "Card Swap",
+      "category": "components",
+      "description": "A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.",
+      "tags": [
+        "components",
+        "cards",
+        "3d",
+        "carousel"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "gooey-nav": {
+      "title": "Gooey Nav",
+      "category": "components",
+      "description": "A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.",
+      "tags": [
+        "components",
+        "nav",
+        "goo",
+        "svg",
+        "tabs"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "bento-grid": {
+      "title": "Bento Grid",
+      "category": "components",
+      "description": "A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.",
+      "tags": [
+        "components",
+        "bento",
+        "grid",
+        "spotlight",
+        "tilt"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
+    },
+    "elastic-slider": {
+      "title": "Elastic Slider",
+      "category": "components",
+      "description": "A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.",
+      "tags": [
+        "components",
+        "slider",
+        "input",
+        "elastic",
+        "a11y"
+      ],
+      "dependencies": [],
+      "uses": [
+        "utils",
+        "use-prefers-reduced-motion"
+      ],
+      "shelf": "classic"
     }
   }
 }
