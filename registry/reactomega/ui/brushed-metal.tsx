@@ -12,7 +12,7 @@ export interface BrushedMetalProps {
   anisotropy?: number;
   /** Base roughness of the polish, 0..1. @default 0.34 */
   roughness?: number;
-  /** Colour the metal reflects. @default "#b9c8f0" */
+  /** Colour the metal reflects. @default "#efd9a8" */
   tint?: string;
   /** Speed the light orbits at. @default 1 */
   speed?: number;
@@ -39,7 +39,7 @@ export function BrushedMetal({
   pattern = "linear",
   anisotropy = 0.88,
   roughness = 0.34,
-  tint = "#b9c8f0",
+  tint = "#efd9a8",
   speed = 1,
 }: BrushedMetalProps) {
   const uniforms = useMemo(
@@ -60,7 +60,7 @@ export function BrushedMetal({
         className={cn("h-full w-full", className)}
         aria-hidden
         style={{
-          background: `linear-gradient(100deg, #0a0b12 0%, ${tint}66 34%, #0d1018 52%, ${tint}44 70%, #0a0b12 100%)`,
+          background: `linear-gradient(100deg, #17130b 0%, ${tint}66 34%, #1b160d 52%, ${tint}44 70%, #17130b 100%)`,
         }}
       />
     );
@@ -186,9 +186,9 @@ void main() {
   // Falloff of the light itself, so the plate has a lit end and a dark end.
   float falloff = 1.0 / (1.0 + 2.6 * dot(uv - lp, uv - lp));
 
-  // A cool overhead gradient standing in for the room, so the plate has a body
+  // An overhead gradient standing in for the room, so the plate has a body
   // tone away from the streak. A milled part in a dark studio is not black.
-  vec3 room = mix(vec3(0.014, 0.017, 0.030), vec3(0.070, 0.082, 0.130),
+  vec3 room = mix(vec3(0.026, 0.024, 0.021), vec3(0.150, 0.142, 0.128),
                   smoothstep(-0.5, 0.7, dot(N, normalize(vec3(0.1, 0.9, 0.35)))));
 
   // The spindle centre has no defined grain direction, so ease the anisotropy
