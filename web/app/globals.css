@@ -2,22 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The same variables every component reads. Changing them here restyles the whole site. */
 :root {
+  color-scheme: light;
+  --ro-bg: #ffffff;
+  --ro-surface: #ffffff;
+  --ro-sunken: #f1f2f3;
+  --ro-fg: #16181a;
+  --ro-muted: #62676d;
+  --ro-line: #d9dcdf;
+  --ro-accent: #16181a;
+  --ro-accent-fg: #ffffff;
+  --ro-good: #0b7a4b;
+  --ro-bad: #c2281d;
+  --ro-radius: 10px;
+}
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --ro-bg: #141618;
+  --ro-surface: #1d2023;
+  --ro-sunken: #0f1112;
+  --ro-fg: #f2f3f4;
+  --ro-muted: #a2a8ae;
+  --ro-line: #34383d;
+  --ro-accent: #f2f3f4;
+  --ro-accent-fg: #141618;
+  --ro-good: #4cc38a;
+  --ro-bad: #ff7a6b;
 }
-
-html,
-body {
-  background: #06060a;
-  color: #e7ece9;
-}
-
-::selection {
-  background: rgba(124, 92, 255, 0.35);
-}
-
-/* thin custom scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(124, 92, 255, 0.4) transparent;
-}
+html { background: var(--ro-bg); scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { color: var(--ro-fg); font-size: 17px; line-height: 1.5; }
+.wide { font-stretch: 118%; font-variation-settings: "wdth" 118; font-weight: 680; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
+.lnk { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.lnk:hover { text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--ro-fg); outline-offset: 3px; border-radius: 4px; }

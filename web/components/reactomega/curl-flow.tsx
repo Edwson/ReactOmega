@@ -6,9 +6,9 @@ import { useShader, hexToRgb } from "@/hooks/use-shader";
 
 export interface CurlFlowProps {
   className?: string;
-  /** Colour of the silk. @default "#9b8cff" */
+  /** Colour of the silk. @default "#e9dfca" */
   tint?: string;
-  /** Colour in the folds. @default "#06060a" */
+  /** Colour in the folds. @default "#1a1613" */
   background?: string;
   /** Zoom of the flow field — higher gives narrower bands. @default 2.2 */
   scale?: number;
@@ -39,8 +39,8 @@ export interface CurlFlowProps {
  */
 export function CurlFlow({
   className,
-  tint = "#9b8cff",
-  background = "#06060a",
+  tint = "#e9dfca",
+  background = "#1a1613",
   scale = 2.2,
   steps = 5,
   speed = 1,

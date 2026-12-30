@@ -6,9 +6,9 @@ import { useShader, hexToRgb } from "@/hooks/use-shader";
 
 export interface LiquidMetalProps {
   className?: string;
-  /** Highlight tint of the polished surface. @default "#c9d4ff" */
+  /** Highlight tint of the polished surface. @default "#eae4d8" */
   tint?: string;
-  /** Colour in the troughs. @default "#0a0b14" */
+  /** Colour in the troughs. @default "#14110d" */
   shadow?: string;
   /** Zoom of the flow pattern — higher is busier. @default 1.5 */
   scale?: number;
@@ -33,8 +33,8 @@ export interface LiquidMetalProps {
  */
 export function LiquidMetal({
   className,
-  tint = "#c9d4ff",
-  shadow = "#0a0b14",
+  tint = "#eae4d8",
+  shadow = "#14110d",
   scale = 1.5,
   speed = 1,
   bands = 5,

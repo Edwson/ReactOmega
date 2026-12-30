@@ -6,9 +6,9 @@ import { useShader, hexToRgb } from "@/hooks/use-shader";
 
 export interface HalftoneGradientProps {
   className?: string;
-  /** First gradient stop. @default "#7c5cff" */
+  /** First gradient stop. @default "#d8402a" */
   from?: string;
-  /** Last gradient stop — the midpoint is derived from both. @default "#4fd1ff" */
+  /** Last gradient stop — the midpoint is derived from both. @default "#f6c65a" */
   to?: string;
   /** Screen pitch in device pixels: dot spacing, or Bayer block size. @default 14 */
   dotSize?: number;
@@ -38,8 +38,8 @@ export interface HalftoneGradientProps {
  */
 export function HalftoneGradient({
   className,
-  from = "#7c5cff",
-  to = "#4fd1ff",
+  from = "#d8402a",
+  to = "#f6c65a",
   dotSize = 14,
   angle = 22,
   speed = 1,
@@ -151,7 +151,7 @@ void main() {
     ink = mix(cov, vec3(shared), 0.62) * grad * 1.02;
   }
 
-  vec3 paper = uFrom * 0.035 + vec3(0.016, 0.016, 0.026);
+  vec3 paper = uFrom * 0.035 + vec3(0.020, 0.017, 0.014);
   vec3 col = paper + ink;
   col += (hash(gl_FragCoord.xy + t) - 0.5) * 0.010;
 

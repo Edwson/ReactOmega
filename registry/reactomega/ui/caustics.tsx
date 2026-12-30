@@ -6,9 +6,9 @@ import { useShader, hexToRgb } from "@/hooks/use-shader";
 
 export interface CausticsProps {
   className?: string;
-  /** Colour of the focused light. @default "#a9c4ff" */
+  /** Colour of the focused light. @default "#c4f0e4" */
   color?: string;
-  /** Colour of the unlit floor. @default "#06060a" */
+  /** Colour of the unlit floor. @default "#0a4a52" */
   background?: string;
   /** Brightness of the filaments. @default 1 */
   intensity?: number;
@@ -36,8 +36,8 @@ export interface CausticsProps {
  */
 export function Caustics({
   className,
-  color = "#a9c4ff",
-  background = "#06060a",
+  color = "#c4f0e4",
+  background = "#0a4a52",
   intensity = 1,
   scale = 1.35,
   speed = 1,

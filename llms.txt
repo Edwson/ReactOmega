@@ -1,93 +1,111 @@
 # ReactOmega
 
-> AI-native React component registry — premium, accessible, reduced-motion-safe motion & interaction components. v1.2.0. Install any component in one line via the ReactOmega CLI, shadcn, or an MCP server. Source of truth: /registry.json.
+> React components you copy into your project and own: controls, feedback, data, type, objects and WebGL materials. v2.0.0. Install one with the ReactOmega CLI, shadcn or an MCP server. Source of truth: /registry.json.
 
 ## Install a component
 ```
 npx -y github:Edwson/ReactOmega add <name>            # the ReactOmega CLI
-npx shadcn@latest add https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/<name>.json   # via shadcn
+npx shadcn@latest add https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/<name>.json   # shadcn
 ```
-Every component is a self-contained file copied into your project (you own the code). They use Tailwind + a tiny cn() helper, honor prefers-reduced-motion, and are screen-reader aware.
+Each component is one file. It needs React 18 or 19, Tailwind CSS 3 or 4, the @/* path alias and a small cn() helper that is installed with it. Every component respects prefers-reduced-motion.
 
-## Text Animations
-- `split-text` — Reveals text per character or word on scroll into view with a staggered spring rise. Screen-reader safe via aria-label.
-- `shiny-text` — A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.
-- `gradient-text` — An animated multi-stop gradient flows through the text. Pure CSS.
-- `count-up` — Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.
-- `variable-proximity` — Every letter's variable-font axes (weight, width, optical size, slant, or any custom axis) interpolate based on pointer distance. Fully configurable axes, radius, and falloff curve. Needs a variable font.
-- `magnetic-text` — Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.
-- `gravity-text` — Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.
-- `elastic-text` — Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.
-- `scramble-text` — Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.
-- `text-reveal` — Words brighten one after another as the block scrolls through the viewport — a scroll-linked reading spotlight. Configurable dim/lit colors and edge softness.
+Colours come from CSS variables with built-in light defaults: --ro-bg, --ro-surface, --ro-sunken, --ro-fg, --ro-muted, --ro-line, --ro-accent, --ro-accent-fg, --ro-good, --ro-bad, --ro-radius. Set them on :root to match your product.
 
-## Interaction & Motion
-- `magnetic` — Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.
-- `spotlight-card` — A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.
-- `tilt-card` — A 3D card that tilts toward the pointer with an optional moving glare. Flat and static for reduced-motion users.
-- `click-spark` — Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.
-- `dot-grid` — An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.
-- `holographic-card` — An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.
+## Input
+- `command-menu`: Find anything and do it from the keyboard: fuzzy search with marked letters, nested pages, recent items, slow results without jumping, and an empty state that offers a next step.
+- `date-range`: Two dates by pointer, keyboard or typing. Shows the length as you choose, explains why a day cannot be used, and follows the locale for months, field order and week start.
+- `combobox`: Searchable select for one value or several. Chips stay on one line with the rest counted, only visible rows are drawn, new options can be created, and the list opens upward when it has to.
+- `range-slider`: One or two thumbs, with the shape of the data behind the track, ticks, snapping, value bubbles that never overlap and linked number fields. Drag the span between the thumbs to move both.
+- `segmented`: A switch between a few choices. One thumb slides between labels of unequal width, can be dragged, and the row scrolls when the labels do not fit.
+- `otp-input`: Boxes for a one-time code that act like a single field. One real field sits over them, so autofill, paste and screen readers work as usual. Finds the code inside a pasted message.
+- `file-drop`: An upload field that states its rules first. Drop, browse or paste, with progress, cancel, retry and remove for each file, and a real file input underneath.
 
-## Cursor & Pointer
-- `inertia-cursor` — Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.
-- `elastic-cursor` — A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.
-- `image-trail` — Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.
-- `pixel-trail` — A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.
-- `crosshair` — A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.
+## Feedback
+- `toast`: Short messages that pile up neatly in a corner and leave when they’ve been read. Call toast() from anywhere. The stack opens on hover, tap or focus, timers wait while it is open or the tab is hidden, and one toast can follow a task from saving to saved, or to failed with a retry.
+- `sheet`: A bottom sheet on phones that becomes a side panel on wide screens. Snap points, drag with real velocity, scrolling that hands over properly, and an optional question before unsaved changes are lost.
+- `hold-button`: Press and hold for something that is hard to take back. The fill is the clock, letting go early springs back, and anyone who cannot hold can click twice instead. Undo can follow, with its time shown draining.
 
-## Scroll-Driven
-- `scroll-stack` — Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.
-- `scroll-velocity` — A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.
-- `parallax-layers` — Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.
-- `scroll-scene` — Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.
+## Data
+- `number-flow`: A number whose digits roll one by one to a new value. Handles currency, percent, units and compact notation, changes of sign and length, and interruption mid-roll. Screen readers get one plain number.
+- `data-table`: A typed table with sorting, column resizing, a sticky header and first column, row selection with a bulk bar, expandable rows, and loading, empty and error states. In a narrow container it becomes a list with the same features.
+- `line-chart`: A time series you read by moving over it. Drag, use two fingers or hold Shift to compare two moments. Gaps in the data stay gaps, axis ticks land on round values and clock times, and screen readers get the full table.
+- `image-compare`: Two versions of a picture and a divider to pull across them. Drag, tap or use the arrow keys. Labels fade out as the divider reaches them.
 
-## Shaders & Light (WebGL2)
-- `liquid-metal` — A molten chrome surface that flows, catches light and dents away from the pointer. Two rounds of domain-warped FBM drive a height field; the normal is taken from finite differences each frame and lit with diffuse, specular and swept polish bands.
-- `thin-film` — Iridescent soap-film sheen computed from real thin-film interference: phase is evaluated at three representative RGB wavelengths over a wobbling thickness field, so the fringe order is physical rather than a hue rotation. The pointer thins the film and shifts the bands.
-- `caustics` — Underwater light caustics: a coordinate folded back on itself several times, each pass accumulating reciprocal distance, then gamma-crushed so only the focus filaments survive. The pointer disturbs the water above.
-- `halftone-gradient` — A drifting multi-stop gradient rendered through a print screen — either angled per-channel dots with radius proportional to the square root of tone, or a computed 4x4 ordered Bayer matrix. The screen opens up under the pointer.
-- `volumetric-rays` — God rays from a pointer-driven light source, integrated the classic way: march back toward the light sampling a drifting haze field and attenuating each step, with decay normalised by sample count so quality and brightness stay independent.
-- `curl-flow` — Silk-like flowing bands from a curl-noise field. FBM acts as a stream function and the velocity is the perpendicular of its gradient, so the field is divergence-free by construction; coordinates advect along it and shade as anisotropic streamlines. The pointer injects a vortex.
-- `refracted-glass` — A thick bevelled glass panel over a procedural backdrop. The view ray is refracted through the slab with a different index per RGB channel, so the bevel carries real chromatic dispersion, and a Schlick Fresnel term brightens the rim where the surface turns away.
-- `brushed-metal` — Machined metal, still and precise — the opposite register to liquid-metal's flow. An anisotropic GGX lobe with Smith-correlated shadowing runs over a brush-direction field, so the highlight stretches perpendicular to the grain. Linear or radial (engine-turned) finishes.
-- `moire-weave` — Two rigid lattices at a small relative angle, beating against each other at their true difference frequency. Every cosine is band-limited by an exact box filter, so the pattern dissolves into its own mean grey as the period approaches two pixels instead of aliasing into noise.
-- `velvet-sheen` — Soft fabric: an Ashikhmin velvet lobe gated by an inverted Fresnel, so the cloth is brightest at grazing angles and dark facing the viewer. Fibre rank modulates the sheen itself, and the drape comes from wandering the phase and amplitude of a gather train rather than adding noise to the height.
-- `translucent-wax` — Light travelling through a solid rather than off it: a back-lit slab of banded stone. The interior light path is marched to accumulate thickness, attenuated by Beer–Lambert with wrapped diffuse and a forward-scatter lobe, so the ground edge glows and the body goes deep.
-- `diffraction-grating` — The optics behind a CD surface: the grating equation places spectral orders by solving d·sinθ = mλ for wavelength per order, giving sharp rainbow lines rather than broad fringes. Higher orders are dimmer and wash toward white, over a band-limited pressed ruling.
+## Type
+- `split-text`: A headline that rises into place from behind each line. The real text stays in the page, so wrapping, kerning, selection and find stay native, and nothing is left over when it ends.
+- `text-reveal`: A passage that darkens word by word in step with scrolling, one line of travel for one line of text. Words ahead stay readable. Works in the page or in any scroll container.
+- `variable-proximity`: Letters gain weight near the pointer while the line keeps its exact length. Follows a finger, and inside a link or button keyboard focus runs the weight across once. Needs a variable font.
 
-## Physics & Art
-- `spring-mesh` — An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.
-- `cloth` — A real verlet-integrated fabric hanging from a pinned top edge under gravity. Grab any point and it folds, swings, and settles like cloth.
-- `metaballs` — A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.
-- `rope` — A verlet-integrated rope hangs from a fixed anchor — grab it, drag it, and watch it swing and settle under gravity.
-- `pendulum-wave` — A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.
-- `newtons-cradle` — An interactive Newton's cradle — pull an end ball back, release, and momentum transfers through the row to fling the far ball out.
-- `water-ripple` — A height-field water surface where pointer input spawns ripples that spread, reflect off edges, and shade from the local height gradient.
-- `gravity-wells` — Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.
-- `magnetic-field` — A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.
-- `soft-body` — A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.
-- `plucked-string` — A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.
-- `falling-sand` — A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.
+## Objects
+- `cloth`: A hemmed piece of linen pinned to the wall. Pull it by any corner: a verlet simulation moves a lit mesh with woven texture, shadows in its folds and a matching shadow on the wall. Takes a picture as a print.
+- `water-ripple`: Shallow water over tiles, stone or your own picture. Drops fall where you touch; ripples bend the floor, focus sunlight into caustics on it and catch the sun.
+- `newtons-cradle`: Ray-traced steel balls on thin wires over a walnut base. Lift one to four and the same number leaves the other side, with slow natural damping and an optional click.
+- `dial`: A machined knob with a printed scale. Turn it by the rim or drag up and down, hold Shift for a tenth of the speed, feel the detents, double-click to reset. Aluminium, black or brass, on a plain 2D canvas.
+- `tilt-card`: A printed card with real tooth, thickness and foil. The light stays put while the card tilts, so embossing and metal catch it, and the shadow is the card's own outline on the table. Children stay ordinary HTML.
+- `circular-gallery`: Prints standing on a turntable. Drag, flick or use the arrows; it glides to a stop with one facing you, while the rest soften and dim toward the back.
+- `dock`: A row of icons that swells under the pointer. The resting layout never changes, so neighbours glide apart without jitter. Labels on hover and focus, a lamp under anything that is open.
 
-## Components
-- `star-border` — Two soft glints travel continuously around the border of any element. Pure CSS.
-- `dock` — A macOS-style magnifying dock; items swell based on pointer distance. Renders as a toolbar.
-- `marquee` — A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.
-- `card-swap` — A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.
-- `gooey-nav` — A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.
-- `bento-grid` — A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.
-- `elastic-slider` — A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.
-- `circular-gallery` — Items arranged around a horizontal cylinder that you drag to spin, with inertia on release and optional snapping to the nearest item. Drag is converted through arc length so tracking is one-to-one at any radius, and items past the horizon dim and stop taking pointer events.
+## Materials
+- `liquid-metal`: A molten chrome surface that flows, catches light and dents away from the pointer. Two rounds of domain-warped FBM drive a height field; the normal is taken from finite differences each frame and lit with diffuse, specular and swept polish bands.
+- `thin-film`: Iridescent soap-film sheen computed from real thin-film interference: phase is evaluated at three representative RGB wavelengths over a wobbling thickness field, so the fringe order is physical rather than a hue rotation. The pointer thins the film and shifts the bands.
+- `caustics`: Underwater light caustics: a coordinate folded back on itself several times, each pass accumulating reciprocal distance, then gamma-crushed so only the focus filaments survive. The pointer disturbs the water above.
+- `halftone-gradient`: A drifting multi-stop gradient rendered through a print screen — either angled per-channel dots with radius proportional to the square root of tone, or a computed 4x4 ordered Bayer matrix. The screen opens up under the pointer.
+- `volumetric-rays`: God rays from a pointer-driven light source, integrated the classic way: march back toward the light sampling a drifting haze field and attenuating each step, with decay normalised by sample count so quality and brightness stay independent.
+- `curl-flow`: Silk-like flowing bands from a curl-noise field. FBM acts as a stream function and the velocity is the perpendicular of its gradient, so the field is divergence-free by construction; coordinates advect along it and shade as anisotropic streamlines. The pointer injects a vortex.
+- `refracted-glass`: A thick bevelled glass panel over a procedural backdrop. The view ray is refracted through the slab with a different index per RGB channel, so the bevel carries real chromatic dispersion, and a Schlick Fresnel term brightens the rim where the surface turns away.
+- `brushed-metal`: Machined metal, still and precise — the opposite register to liquid-metal's flow. An anisotropic GGX lobe with Smith-correlated shadowing runs over a brush-direction field, so the highlight stretches perpendicular to the grain. Linear or radial (engine-turned) finishes.
+- `moire-weave`: Two rigid lattices at a small relative angle, beating against each other at their true difference frequency. Every cosine is band-limited by an exact box filter, so the pattern dissolves into its own mean grey as the period approaches two pixels instead of aliasing into noise.
+- `velvet-sheen`: Soft fabric: an Ashikhmin velvet lobe gated by an inverted Fresnel, so the cloth is brightest at grazing angles and dark facing the viewer. Fibre rank modulates the sheen itself, and the drape comes from wandering the phase and amplitude of a gather train rather than adding noise to the height.
+- `translucent-wax`: Light travelling through a solid rather than off it: a back-lit slab of banded stone. The interior light path is marched to accumulate thickness, attenuated by Beer–Lambert with wrapped diffuse and a forward-scatter lobe, so the ground edge glows and the body goes deep.
+- `diffraction-grating`: The optics behind a CD surface: the grating equation places spectral orders by solving d·sinθ = mλ for wavelength per order, giving sharp rainbow lines rather than broad fringes. Higher orders are dimmer and wash toward white, over a band-limited pressed ruling.
+
+## Classic
+Kept so existing installs and links keep working. For new work, prefer the components above.
+- `shiny-text`: A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.
+- `gradient-text`: An animated multi-stop gradient flows through the text. Pure CSS.
+- `count-up`: Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.
+- `magnetic`: Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.
+- `spotlight-card`: A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.
+- `click-spark`: Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.
+- `dot-grid`: An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.
+- `star-border`: Two soft glints travel continuously around the border of any element. Pure CSS.
+- `marquee`: A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.
+- `magnetic-text`: Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.
+- `gravity-text`: Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.
+- `elastic-text`: Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.
+- `scramble-text`: Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.
+- `spring-mesh`: An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.
+- `metaballs`: A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.
+- `holographic-card`: An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.
+- `rope`: A verlet-integrated rope hangs from a fixed anchor — grab it, drag it, and watch it swing and settle under gravity.
+- `pendulum-wave`: A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.
+- `gravity-wells`: Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.
+- `magnetic-field`: A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.
+- `soft-body`: A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.
+- `plucked-string`: A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.
+- `falling-sand`: A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.
+- `inertia-cursor`: Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.
+- `elastic-cursor`: A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.
+- `image-trail`: Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.
+- `pixel-trail`: A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.
+- `crosshair`: A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.
+- `scroll-stack`: Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.
+- `scroll-velocity`: A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.
+- `parallax-layers`: Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.
+- `scroll-scene`: Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.
+- `card-swap`: A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.
+- `gooey-nav`: A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.
+- `bento-grid`: A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.
+- `elastic-slider`: A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.
 
 ## Primitives (added automatically as dependencies)
-- `utils` — Tailwind class merge helper used by every component.
-- `use-prefers-reduced-motion` — React hook that tracks the user's reduced-motion preference; motion components degrade gracefully when it is true.
-- `use-shader` — A dependency-free raw WebGL2 runtime for full-screen fragment shaders: DPR-clamped sizing, suspension while off-screen, context-loss recovery, eased pointer input, auto-generated uniform declarations, and a single still frame for reduced-motion users.
+- `utils`: Tailwind class merge helper used by every component.
+- `use-prefers-reduced-motion`: React hook that tracks the user's reduced-motion preference; motion components degrade gracefully when it is true.
+- `use-shader`: A dependency-free raw WebGL2 runtime for full-screen fragment shaders: DPR-clamped sizing, suspension while off-screen, context-loss recovery, eased pointer input, auto-generated uniform declarations, and a single still frame for reduced-motion users.
 
-## Machine-readable & MCP
-- Registry index: [/registry.json](registry.json) — every component with deps + file targets.
-- Per-component item (with source): https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/<name>.json
-- MCP server: `npx -y github:Edwson/ReactOmega reactomega-mcp` — tools: list_components, get_component, add_component.
+## Machine-readable files and MCP
+- Registry index: [/registry.json](registry.json), with dependencies and file targets.
+- One component with its source: https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/<name>.json
+- MCP server: `npx -y github:Edwson/ReactOmega reactomega-mcp`. Tools: list_components, get_component, add_component.
 
-MIT © Ed Chen (https://www.edwson.com).
+MIT © Ed Chen (https://edwson.com).

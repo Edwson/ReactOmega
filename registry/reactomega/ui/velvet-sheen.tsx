@@ -10,9 +10,9 @@ export interface VelvetSheenProps {
   sheen?: number;
   /** Amount of fibre disorder in the nap, 0..1. @default 0.62 */
   fuzz?: number;
-  /** Dye colour of the pile. @default "#5b3fa8" */
+  /** Dye colour of the pile. @default "#a01f30" */
   tint?: string;
-  /** Colour the folds fall into. @default "#07070d" */
+  /** Colour the folds fall into. @default "#16050a" */
   shadow?: string;
 }
 
@@ -38,8 +38,8 @@ export function VelvetSheen({
   className,
   sheen = 1,
   fuzz = 0.62,
-  tint = "#5b3fa8",
-  shadow = "#07070d",
+  tint = "#a01f30",
+  shadow = "#16050a",
 }: VelvetSheenProps) {
   const uniforms = useMemo(
     () => ({
@@ -168,7 +168,7 @@ void main() {
 
   vec3 pileLo = uShadow + uTint * 0.085;
   vec3 body = mix(pileLo, uTint * 0.90, diff * ao);
-  vec3 sheenCol = mix(uTint * 0.55 + vec3(0.30, 0.32, 0.42), vec3(0.72, 0.74, 0.86), 0.45);
+  vec3 sheenCol = mix(uTint * 0.55 + vec3(0.38, 0.28, 0.28), vec3(0.88, 0.70, 0.68), 0.45);
 
   // The pile itself is held down hard. Velvet is a dark cloth; if the body is
   // bright the sheen has nothing to be brighter than and the fabric cue dies.

@@ -62,7 +62,7 @@ for (const [name, c] of Object.entries(meta.components)) {
         content: source,
       },
     ],
-    meta: { category: c.category, tags: c.tags },
+    meta: { category: c.category, shelf: c.shelf || "current", tags: c.tags },
   };
 }
 
@@ -79,7 +79,7 @@ const indexItem = (name, item, c) => ({
   type: item.type,
   title: item.title,
   description: item.description,
-  ...(c ? { category: c.category, tags: c.tags } : {}),
+  ...(c ? { category: c.category, shelf: c.shelf || "current", tags: c.tags } : {}),
   dependencies: item.dependencies,
   registryDependencies: item.registryDependencies,
   files: item.files.map((f) => ({ path: f.path, type: f.type, target: f.target })),
@@ -98,46 +98,90 @@ const registry = {
 };
 writeFileSync(join(root, "registry.json"), JSON.stringify(registry, null, 2) + "\n");
 
-// ----- llms.txt -----
-const byCat = {};
-for (const [n, c] of Object.entries(meta.components)) (byCat[c.category] ||= []).push([n, c]);
-const CATEGORY_ORDER = ["text", "interaction", "cursor", "scroll", "shader", "physics", "components"];
-const catTitle = {
-  text: "Text Animations",
-  interaction: "Interaction & Motion",
-  cursor: "Cursor & Pointer",
-  scroll: "Scroll-Driven",
-  shader: "Shaders & Light (WebGL2)",
-  physics: "Physics & Art",
-  components: "Components",
+// ----- web/lib/catalog.json: what the site knows about each component -----
+// Props come from meta.json when they are written there, otherwise from the
+// TypeScript interface and its JSDoc. test-registry.mjs checks that every prop
+// named in meta.json exists in the source.
+function propsOf(src, name) {
+  const pascal = name.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
+  const start = src.search(new RegExp(`export (?:interface|type) ${pascal}Props\\b`));
+  if (start < 0) return [];
+  const open = src.indexOf("{", start);
+  let depth = 0, end = open;
+  for (; end < src.length; end++) {
+    if (src[end] === "{") depth++;
+    if (src[end] === "}" && --depth === 0) break;
+  }
+  const body = src.slice(open + 1, end);
+  const out = [];
+  const re = /(?:\/\*\*([\s\S]*?)\*\/\s*)?^ {2}(?:readonly )?(["\w-]+)(\?)?:\s*([\s\S]*?);\s*$/gm;
+  for (let m; (m = re.exec(body)); ) {
+    const doc = (m[1] || "").replace(/^\s*\* ?/gm, "").replace(/\s+/g, " ").trim();
+    const def = /@default\s+(.+?)\s*$/.exec(doc);
+    out.push({
+      name: m[2].replace(/"/g, ""),
+      required: !m[3],
+      type: m[4].replace(/\s+/g, " ").trim(),
+      default: def ? def[1].replace(/`/g, "") : "",
+      doc: doc.replace(/@default\s+.+$/, "").replace(/`/g, "").trim(),
+    });
+  }
+  return out;
+}
+const catalog = {
+  version: VERSION,
+  categories: meta.categories,
+  components: Object.entries(meta.components).map(([name, c]) => ({
+    name,
+    title: c.title,
+    category: c.category,
+    shelf: c.shelf || "current",
+    description: c.description,
+    keyboard: c.keyboard || "",
+    uses: c.uses,
+    props: c.props || propsOf(read(`registry/reactomega/ui/${name}.tsx`), name),
+  })),
 };
+writeFileSync(join(root, "web/lib/catalog.json"), JSON.stringify(catalog, null, 1) + "\n");
+
+// ----- llms.txt -----
+const all = Object.entries(meta.components);
+const current = all.filter(([, c]) => c.shelf !== "classic");
+const classic = all.filter(([, c]) => c.shelf === "classic");
 const lines = [];
 lines.push("# ReactOmega");
 lines.push("");
-lines.push(`> AI-native React component registry — premium, accessible, reduced-motion-safe motion & interaction components. v${VERSION}. Install any component in one line via the ReactOmega CLI, shadcn, or an MCP server. Source of truth: /registry.json.`);
+lines.push(`> React components you copy into your project and own: controls, feedback, data, type, objects and WebGL materials. v${VERSION}. Install one with the ReactOmega CLI, shadcn or an MCP server. Source of truth: /registry.json.`);
 lines.push("");
 lines.push("## Install a component");
 lines.push("```");
 lines.push("npx -y github:Edwson/ReactOmega add <name>            # the ReactOmega CLI");
-lines.push(`npx shadcn@latest add ${BASE}/<name>.json   # via shadcn`);
+lines.push(`npx shadcn@latest add ${BASE}/<name>.json   # shadcn`);
 lines.push("```");
-lines.push("Every component is a self-contained file copied into your project (you own the code). They use Tailwind + a tiny cn() helper, honor prefers-reduced-motion, and are screen-reader aware.");
+lines.push("Each component is one file. It needs React 18 or 19, Tailwind CSS 3 or 4, the @/* path alias and a small cn() helper that is installed with it. Every component respects prefers-reduced-motion.");
 lines.push("");
-for (const cat of CATEGORY_ORDER) {
-  if (!byCat[cat]) continue;
-  lines.push(`## ${catTitle[cat]}`);
-  for (const [n, c] of byCat[cat]) lines.push(`- \`${n}\` — ${c.description}`);
+lines.push("Colours come from CSS variables with built-in light defaults: --ro-bg, --ro-surface, --ro-sunken, --ro-fg, --ro-muted, --ro-line, --ro-accent, --ro-accent-fg, --ro-good, --ro-bad, --ro-radius. Set them on :root to match your product.");
+lines.push("");
+for (const [cat, label] of Object.entries(meta.categories)) {
+  const inCat = current.filter(([, c]) => c.category === cat);
+  if (!inCat.length) continue;
+  lines.push(`## ${label}`);
+  for (const [n, c] of inCat) lines.push(`- \`${n}\`: ${c.description}`);
   lines.push("");
 }
+lines.push("## Classic");
+lines.push("Kept so existing installs and links keep working. For new work, prefer the components above.");
+for (const [n, c] of classic) lines.push(`- \`${n}\`: ${c.description}`);
+lines.push("");
 lines.push("## Primitives (added automatically as dependencies)");
-for (const [n, p] of Object.entries(meta.primitives)) lines.push(`- \`${n}\` — ${p.description}`);
+for (const [n, p] of Object.entries(meta.primitives)) lines.push(`- \`${n}\`: ${p.description}`);
 lines.push("");
-lines.push("## Machine-readable & MCP");
-lines.push(`- Registry index: [/registry.json](registry.json) — every component with deps + file targets.`);
-lines.push(`- Per-component item (with source): ${BASE}/<name>.json`);
-lines.push(`- MCP server: \`npx -y github:Edwson/ReactOmega reactomega-mcp\` — tools: list_components, get_component, add_component.`);
+lines.push("## Machine-readable files and MCP");
+lines.push(`- Registry index: [/registry.json](registry.json), with dependencies and file targets.`);
+lines.push(`- One component with its source: ${BASE}/<name>.json`);
+lines.push(`- MCP server: \`npx -y github:Edwson/ReactOmega reactomega-mcp\`. Tools: list_components, get_component, add_component.`);
 lines.push("");
-lines.push("MIT © Ed Chen (https://www.edwson.com).");
+lines.push("MIT © Ed Chen (https://edwson.com).");
 writeFileSync(join(root, "llms.txt"), lines.join("\n") + "\n");
 
 const counts = {

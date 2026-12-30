@@ -19,6 +19,7 @@
   ],
   "meta": {
     "category": "shader",
+    "shelf": "current",
     "tags": [
       "shader",
       "webgl",

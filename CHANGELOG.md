@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · [SemVer](https://semver.org/).
 
+## [2.0.0] - 2026-12-31
+
+### Added
+- 15 components: `segmented`, `command-menu`, `combobox`, `date-range`, `otp-input`, `number-flow`, `data-table`, `line-chart`, `range-slider`, `toast`, `sheet`, `hold-button`, `file-drop`, `image-compare`, `dial`.
+- Theming with eleven `--ro-*` CSS variables, light by default.
+- A page for every component, with its props, keyboard and source.
+- `list --all` in the CLI, and a `shelf` field in the registry and MCP results.
+
+### Changed
+- Rebuilt from scratch: `split-text`, `text-reveal`, `variable-proximity`, `dock`, `cloth`, `water-ripple`, `newtons-cradle`, `tilt-card`, `circular-gallery`. **Their props changed.** Read the page for each one before you update. To stay on the old version, install from the `v1.2.0` tag.
+- The twelve materials have new default colours. Pass `tint` to keep the old ones.
+- Categories are now input, feedback, data, type, object and shader.
+- The site is new.
+
+### Moved
+- 36 older components are now classic. They still install by name and their code is the same.
+
 ## [1.2.0] — 2026-08-07 — "Materials"
 
 Six more shaders (51 → **57**), taking **Shaders & Light from 6 to 12**. The set is now a

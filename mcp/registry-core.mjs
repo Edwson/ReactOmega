@@ -40,7 +40,9 @@ export function loadRegistry() {
             (c.tags || []).some((t) => t.includes(q)),
         );
       }
-      return list.map((c) => ({ name: c.name, title: c.title, category: c.category, description: c.description, tags: c.tags }));
+      // Classic components still install, but an agent should meet the current ones first.
+      list = [...list].sort((a, b) => (a.shelf === "classic") - (b.shelf === "classic"));
+      return list.map((c) => ({ name: c.name, title: c.title, category: c.category, shelf: c.shelf || "current", description: c.description, tags: c.tags }));
     },
 
     getComponent(name) {

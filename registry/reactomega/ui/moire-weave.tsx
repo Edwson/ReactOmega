@@ -12,7 +12,7 @@ export interface MoireWeaveProps {
   angle?: number;
   /** `true` weaves the two thread sets over and under, `false` leaves flat line screens. @default true */
   weave?: boolean;
-  /** Colour of the lit threads. @default "#a8bcff" */
+  /** Colour of the lit threads. @default "#e6dcc6" */
   tint?: string;
 }
 
@@ -39,7 +39,7 @@ export function MoireWeave({
   pitch = 8,
   angle = 4.5,
   weave = true,
-  tint = "#a8bcff",
+  tint = "#e6dcc6",
 }: MoireWeaveProps) {
   const uniforms = useMemo(
     () => ({
@@ -59,7 +59,7 @@ export function MoireWeave({
         className={cn("h-full w-full", className)}
         aria-hidden
         style={{
-          background: `repeating-linear-gradient(2deg, ${tint}22 0 3px, #06060a 3px 6px), repeating-linear-gradient(93deg, ${tint}18 0 3px, transparent 3px 6px), #06060a`,
+          background: `repeating-linear-gradient(2deg, ${tint}22 0 3px, #0b0a08 3px 6px), repeating-linear-gradient(93deg, ${tint}18 0 3px, transparent 3px 6px), #0b0a08`,
         }}
       />
     );
@@ -152,14 +152,14 @@ void main() {
   float lit2 = 0.5 + 0.5 * bandCos(q2 + 0.22, v2);
 
   vec3 warm = uTint;
-  vec3 cool = vec3(0.09, 0.11, 0.30);
+  vec3 cool = vec3(0.20, 0.15, 0.10);
 
-  vec3 col = vec3(0.012, 0.014, 0.028);
+  vec3 col = vec3(0.018, 0.016, 0.013);
   col += mix(cool * 0.45, warm, smoothstep(0.06, 0.72, sup)) * (0.10 + 1.20 * pow(sup, 1.20));
-  // Fringe lighting: crests of the beat get the specular, troughs go blue-black.
+  // Fringe lighting: crests of the beat get the specular, troughs go near black.
   col *= 0.24 + 1.50 * pow(env, 1.9);
   col += warm * pow(env, 4.0) * 0.42;
-  col += vec3(0.85, 0.90, 1.0) * pow(sup, 3.4) * pow(env, 3.0) * 0.14;
+  col += vec3(1.0, 0.96, 0.88) * pow(sup, 3.4) * pow(env, 3.0) * 0.14;
   col += warm * 0.16 * lit * lit2 * env;
 
   // A broad key so the frame has a lit corner rather than uniform coverage.

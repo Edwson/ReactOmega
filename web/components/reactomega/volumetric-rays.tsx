@@ -6,7 +6,7 @@ import { useShader, hexToRgb } from "@/hooks/use-shader";
 
 export interface VolumetricRaysProps {
   className?: string;
-  /** Colour of the light. @default "#b9c6ff" */
+  /** Colour of the light. @default "#ffc56e" */
   color?: string;
   /** Samples along each ray — quality, not brightness. @default 34 */
   rays?: number;
@@ -35,7 +35,7 @@ export interface VolumetricRaysProps {
  */
 export function VolumetricRays({
   className,
-  color = "#b9c6ff",
+  color = "#ffc56e",
   rays = 34,
   decay = 0.94,
   exposure = 0.42,

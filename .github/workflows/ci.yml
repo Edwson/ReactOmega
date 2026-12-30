@@ -35,7 +35,7 @@ jobs:
       - name: Registry is in sync (no drift)
         run: |
           node scripts/build-registry.mjs
-          git diff --exit-code registry.json public/r llms.txt
+          git diff --exit-code registry.json public/r llms.txt web/lib/catalog.json
 
       - name: Registry contract test (no SDK)
         run: node scripts/test-registry.mjs

@@ -14,7 +14,7 @@ export interface RefractedGlassProps {
   dispersion?: number;
   /** Width of the bevelled edge as a fraction of the panel, 0..1. @default 0.34 */
   bevel?: number;
-  /** Absorption colour of the glass body. @default "#9fc0ff" */
+  /** Absorption colour of the glass body. @default "#a9d6b4" */
   tint?: string;
 }
 
@@ -40,7 +40,7 @@ export function RefractedGlass({
   ior = 1.52,
   dispersion = 1,
   bevel = 0.34,
-  tint = "#9fc0ff",
+  tint = "#a9d6b4",
 }: RefractedGlassProps) {
   const uniforms = useMemo(
     () => ({
@@ -61,7 +61,7 @@ export function RefractedGlass({
         className={cn("h-full w-full", className)}
         aria-hidden
         style={{
-          background: `radial-gradient(120% 100% at 22% 18%, ${tint}44 0%, transparent 58%), linear-gradient(135deg, #06060a 0%, #141a30 50%, #06060a 100%)`,
+          background: `radial-gradient(120% 100% at 22% 18%, ${tint}44 0%, transparent 58%), linear-gradient(135deg, #070a08 0%, #16281e 50%, #070a08 100%)`,
         }}
       />
     );
@@ -78,14 +78,14 @@ float hash(vec2 p) {
 // What the glass is sitting on. Deliberately built from soft blooms *and* hard
 // diagonal bars: the blooms sell depth, but only an edge makes dispersion legible.
 vec3 backdrop(vec2 q, float t) {
-  vec3 c = vec3(0.016, 0.020, 0.042);
-  c += vec3(0.26, 0.40, 0.92) * 0.62 * exp(-length((q - vec2(-0.52, 0.26)) * vec2(1.0, 1.25)) * 2.6);
-  c += vec3(0.52, 0.30, 0.86) * 0.44 * exp(-length((q - vec2(0.54, -0.30)) * vec2(1.0, 1.3)) * 3.0);
-  c += vec3(0.16, 0.52, 0.70) * 0.22 * exp(-length(q - vec2(0.10, 0.52)) * 3.4);
+  vec3 c = vec3(0.018, 0.028, 0.022);
+  c += vec3(0.20, 0.62, 0.40) * 0.62 * exp(-length((q - vec2(-0.52, 0.26)) * vec2(1.0, 1.25)) * 2.6);
+  c += vec3(0.86, 0.52, 0.22) * 0.44 * exp(-length((q - vec2(0.54, -0.30)) * vec2(1.0, 1.3)) * 3.0);
+  c += vec3(0.60, 0.62, 0.30) * 0.22 * exp(-length(q - vec2(0.10, 0.52)) * 3.4);
   float b = sin((q.x * 0.62 + q.y * 1.55) * 8.5 - t * 0.42);
-  c += vec3(0.70, 0.80, 1.00) * 0.52 * smoothstep(0.86, 0.995, b);
+  c += vec3(1.00, 0.95, 0.84) * 0.52 * smoothstep(0.86, 0.995, b);
   float b2 = sin((q.x * 1.30 - q.y * 0.70) * 5.0 + t * 0.28);
-  c += vec3(0.34, 0.54, 1.00) * 0.30 * smoothstep(0.88, 1.00, b2);
+  c += vec3(0.62, 0.86, 0.58) * 0.30 * smoothstep(0.88, 1.00, b2);
   return c;
 }
 
@@ -158,8 +158,8 @@ void main() {
   // Reflected environment: a vertical sky ramp is enough, because the only
   // place the reflection vector swings far off axis is on the bevel anyway.
   vec3 R = reflect(I, N);
-  vec3 env = mix(vec3(0.05, 0.06, 0.11), vec3(0.42, 0.54, 0.86), smoothstep(-0.6, 0.9, R.y))
-           + vec3(0.30, 0.34, 0.50) * smoothstep(0.2, 1.0, -R.x) * 0.5;
+  vec3 env = mix(vec3(0.05, 0.08, 0.06), vec3(0.62, 0.74, 0.64), smoothstep(-0.6, 0.9, R.y))
+           + vec3(0.36, 0.40, 0.34) * smoothstep(0.2, 1.0, -R.x) * 0.5;
 
   vec3 Lp = vec3(mix(vec2(-0.46, 0.40), pc, uPointer.z), 0.85);
   vec3 L = normalize(Lp - vec3(uv, h * uThickness));

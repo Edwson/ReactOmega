@@ -12,7 +12,7 @@ export interface DiffractionGratingProps {
   orders?: number;
   /** Resolving power, 0..1 — how saturated each spectral line stays. @default 0.72 */
   sharpness?: number;
-  /** Colour of the metal under the grating. @default "#c9d8ff" */
+  /** Colour of the metal under the grating. @default "#dfe3e4" */
   tint?: string;
 }
 
@@ -53,7 +53,7 @@ export function DiffractionGrating({
   pitch = 2450,
   orders = 3,
   sharpness = 0.72,
-  tint = "#c9d8ff",
+  tint = "#dfe3e4",
 }: DiffractionGratingProps) {
   const uniforms = useMemo(
     () => ({

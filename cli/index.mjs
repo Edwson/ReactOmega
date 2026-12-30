@@ -5,8 +5,8 @@
  * Copies a component (and its primitive dependencies) straight into your project,
  * shadcn-style: you own the code. Zero runtime dependencies (Node 18+ built-ins).
  *
- *   npx -y github:Edwson/ReactOmega list [--category text|interaction|cursor|scroll|shader|physics|components]
- *   npx -y github:Edwson/ReactOmega add split-text magnetic [--cwd .] [--registry <url|dir>] [--dry]
+ *   npx -y github:Edwson/ReactOmega list [--category input|feedback|data|type|object|shader]
+ *   npx -y github:Edwson/ReactOmega add date-range toast [--cwd .] [--registry <url|dir>] [--dry]
  *
  * --registry defaults to the published registry on jsDelivr; pass a local path
  * (the repo root) to run against your own checkout.
@@ -60,11 +60,14 @@ function color(c, s) {
 async function cmdList() {
   const reg = await getIndex();
   const category = flag("category");
-  const comps = reg.items.filter((i) => i.type === "registry:component" && (!category || i.category === category));
-  console.log(color("bold", `\nReactOmega v${reg.version} — ${comps.length} components\n`));
+  const every = reg.items.filter((i) => i.type === "registry:component" && (!category || i.category === category));
+  // Classic ones stay out of the way unless you ask for them, by flag or by one of their groups.
+  const current = every.filter((i) => i.shelf !== "classic");
+  const comps = has("all") || !current.length ? every : current;
+  console.log(color("bold", `\nReactOmega ${reg.version}, ${comps.length} components\n`));
   // Preferred reading order, then anything else the registry knows about — a
   // hardcoded list would silently hide whole categories as the registry grows.
-  const PREFERRED = ["text", "interaction", "cursor", "scroll", "shader", "physics", "components"];
+  const PREFERRED = ["input", "feedback", "data", "type", "object", "shader"];
   const present = [...new Set(comps.map((i) => i.category))];
   const cats = [...PREFERRED.filter((c) => present.includes(c)), ...present.filter((c) => !PREFERRED.includes(c))];
   for (const cat of cats) {
@@ -74,6 +77,7 @@ async function cmdList() {
     for (const i of inCat) console.log(`  ${color("cyan", i.name.padEnd(16))} ${color("gray", i.description)}`);
     console.log("");
   }
+  if (comps.length < every.length) console.log(color("gray", `${every.length - comps.length} classic components are hidden. Add --all to see them.`));
   console.log(color("gray", `add one with:  npx -y github:Edwson/ReactOmega add ${comps[0]?.name}\n`));
 }
 
@@ -121,9 +125,9 @@ async function cmdAdd() {
     if (cmd === "list" || cmd === "ls") await cmdList();
     else if (cmd === "add") await cmdAdd();
     else {
-      console.log(`reactomega — copy premium React components into your project
+      console.log(`reactomega — copy React components into your project
 
-  reactomega list [--category text|interaction|cursor|scroll|shader|physics|components]
+  reactomega list [--category input|feedback|data|type|object|shader] [--all]
   reactomega add <name...> [--cwd .] [--registry <url|dir>] [--dry]
 
 Registry: ${SRC}

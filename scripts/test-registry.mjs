@@ -49,8 +49,19 @@ ok(safePrimitives.has("use-prefers-reduced-motion"), "the reduced-motion primiti
 for (const name of compNames) {
   const src = read(`registry/reactomega/ui/${name}.tsx`);
   const via = (meta.components[name].uses || []).filter((u) => safePrimitives.has(u));
-  const honored = honorsDirectly(src) || via.length > 0;
+  const still = !/requestAnimationFrame|transition|animate|@keyframes/.test(src); // nothing moves, so nothing to turn off
+  const honored = honorsDirectly(src) || via.length > 0 || still;
   ok(honored, `${name}: honors prefers-reduced-motion${!honorsDirectly(src) && via.length ? ` (via ${via.join(", ")})` : ""}`);
+}
+
+console.log("documented props");
+for (const name of compNames) {
+  const props = meta.components[name].props;
+  if (!props) continue;
+  const src = read(`registry/reactomega/ui/${name}.tsx`);
+  const words = props.flatMap((p) => p.name.split(/[^\w-]+/)).filter((w) => w && !["and", "or", "native", "attributes"].includes(w));
+  const missing = words.filter((w) => !src.includes(w.replace(/^data-/, "")));
+  ok(missing.length === 0, `${name}: every documented prop is in the source${missing.length ? ` (missing: ${missing.join(", ")})` : ""}`);
 }
 
 console.log("WebGL lifecycle");
