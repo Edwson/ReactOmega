@@ -43,7 +43,7 @@ export default function ComponentsPage() {
                     <InView className="relative h-52 w-full overflow-hidden">{d.node}</InView>
                     <div className="flex items-center justify-between gap-2 border-t border-white/10 px-4 py-3">
                       <span className="text-sm font-medium">{d.title}</span>
-                      <CopyButton text={`npx reactomega add ${d.name}`} label={d.name} />
+                      <CopyButton text={`npx -y github:Edwson/ReactOmega add ${d.name}`} label={d.name} />
                     </div>
                   </div>
                 ))}
@@ -68,7 +68,7 @@ export default function ComponentsPage() {
               <div className="relative w-full">{d.node}</div>
               <div className="flex items-center justify-between gap-2 border-t border-white/10 px-4 py-3">
                 <span className="text-sm font-medium">{d.title}</span>
-                <CopyButton text={`npx reactomega add ${d.name}`} label={d.name} />
+                <CopyButton text={`npx -y github:Edwson/ReactOmega add ${d.name}`} label={d.name} />
               </div>
             </div>
           ))}
