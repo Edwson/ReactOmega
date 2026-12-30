@@ -1,78 +1,63 @@
-# Getting Started with ReactOmega
+# Getting started
 
-ReactOmega is a **copy-paste component registry** (like shadcn/ui and react-bits): you don't
-install a black-box package, you add the components you want straight into your project and own
-the code. It targets **React + TypeScript + Tailwind**.
+You need React 18 or 19, TypeScript and Tailwind CSS 3 or 4.
 
 ## 1. Add a component
 
 ```bash
-# the ReactOmega CLI
-npx -y github:Edwson/ReactOmega add split-text magnetic tilt-card
-
-# …or via shadcn (works the moment the registry is published)
-npx shadcn@latest add https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/split-text.json
+npx -y github:Edwson/ReactOmega add date-range toast
 ```
 
-Each component lands in `components/reactomega/<name>.tsx` and automatically brings its
-primitives: `lib/utils.ts` (the `cn()` helper) and `hooks/use-prefers-reduced-motion.ts`.
+The files land in `components/reactomega/`, with `lib/utils.ts` and `hooks/use-prefers-reduced-motion.ts` next to them. Materials also bring `hooks/use-shader.ts`.
 
-Browse what's available:
+To look around first:
 
 ```bash
 npx -y github:Edwson/ReactOmega list
-npx -y github:Edwson/ReactOmega list --category interaction
+npx -y github:Edwson/ReactOmega list --category input
+npx -y github:Edwson/ReactOmega add toast --dry
 ```
 
-## 2. Install the peer packages
-
-The only runtime packages are for the `cn()` helper:
+## 2. Install the two packages
 
 ```bash
 npm install clsx tailwind-merge
 ```
 
-(React and Tailwind are assumed to already be in your app.)
+## 3. Check the `@/*` alias
 
-## 3. Make sure your `@/*` alias is set
-
-Components import from `@/lib/utils` and `@/hooks/...`. In `tsconfig.json`:
+`create-next-app` sets it up. Otherwise, in `tsconfig.json`:
 
 ```jsonc
 { "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./*"] } } }
 ```
 
-(Next.js + the shadcn convention already use this.)
-
 ## 4. Use it
 
 ```tsx
-import { SplitText } from "@/components/reactomega/split-text";
-import { Magnetic } from "@/components/reactomega/magnetic";
+import { DateRange } from "@/components/reactomega/date-range";
 
-export default function Hero() {
-  return (
-    <Magnetic strength={28}>
-      <SplitText text="Build something memorable." by="words" className="text-5xl font-bold" />
-    </Magnetic>
-  );
+export function Booking() {
+  return <DateRange name="stay" min={2} />;
 }
 ```
 
-Every component honors `prefers-reduced-motion` and is screen-reader aware out of the box.
+## 5. Match your colours
 
-## For AI agents
-
-Add the MCP server to Claude Desktop / Cursor and ask it to install components for you:
-
-```json
-{ "mcpServers": { "reactomega": { "command": "npx", "args": ["-y", "github:Edwson/ReactOmega", "reactomega-mcp"] } } }
+```css
+:root {
+  --ro-accent: #0b5d3b;
+  --ro-radius: 6px;
+}
 ```
 
-Tools: `list_components`, `get_component`, `add_component`. The agent gets structured contracts
-(props, dependencies, source) — not just a docs page to read.
+The others are `--ro-bg`, `--ro-surface`, `--ro-sunken`, `--ro-fg`, `--ro-muted`, `--ro-line`, `--ro-accent-fg`, `--ro-good` and `--ro-bad`.
 
----
+## If something is wrong
 
-See the [README](README.md) for the full picture, or [`registry.json`](registry.json) /
-[`llms.txt`](llms.txt) for the machine-readable index.
+| What you see | Why |
+| --- | --- |
+| `Cannot find module '@/lib/utils'` | The `@/*` alias is missing. |
+| It shows up without styles | Tailwind isn't scanning `components/reactomega`. |
+| A material is a flat gradient | The browser has no WebGL2. That is the fallback. |
+| Nothing moves | Reduced motion is on, or the parent has no height. |

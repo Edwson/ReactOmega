@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "reactomega",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "homepage": "https://github.com/Edwson/ReactOmega",
   "base": "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r",
   "items": [
@@ -56,16 +56,400 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:component",
+      "title": "Command Menu",
+      "description": "Find anything and do it from the keyboard: fuzzy search with marked letters, nested pages, recent items, slow results without jumping, and an empty state that offers a next step.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "command palette",
+        "search",
+        "dialog",
+        "keyboard",
+        "async",
+        "fuzzy"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/command-menu.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:component",
+      "title": "Date Range",
+      "description": "Two dates by pointer, keyboard or typing. Shows the length as you choose, explains why a day cannot be used, and follows the locale for months, field order and week start.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "calendar",
+        "date picker",
+        "booking",
+        "range",
+        "intl",
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/date-range.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/date-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Searchable select for one value or several. Chips stay on one line with the rest counted, only visible rows are drawn, new options can be created, and the list opens upward when it has to.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "select",
+        "autocomplete",
+        "multi-select",
+        "chips",
+        "virtual list",
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/combobox.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range Slider",
+      "description": "One or two thumbs, with the shape of the data behind the track, ticks, snapping, value bubbles that never overlap and linked number fields. Drag the span between the thumbs to move both.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "slider",
+        "range",
+        "filter",
+        "histogram",
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/range-slider.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/range-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:component",
+      "title": "Segmented",
+      "description": "A switch between a few choices. One thumb slides between labels of unequal width, can be dragged, and the row scrolls when the labels do not fit.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "radio group",
+        "tabs",
+        "filter",
+        "toggle",
+        "drag",
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/segmented.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "Boxes for a one-time code that act like a single field. One real field sits over them, so autofill, paste and screen readers work as usual. Finds the code inside a pasted message.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "one-time code",
+        "verification",
+        "pin",
+        "sign in",
+        "paste",
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/otp-input.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:component",
+      "title": "File Drop",
+      "description": "An upload field that states its rules first. Drop, browse or paste, with progress, cancel, retry and remove for each file, and a real file input underneath.",
+      "category": "input",
+      "shelf": "current",
+      "tags": [
+        "upload",
+        "file",
+        "dropzone",
+        "drag and drop",
+        "paste",
+        "progress"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/file-drop.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "Short messages that pile up neatly in a corner and leave when they’ve been read. Call toast() from anywhere. The stack opens on hover, tap or focus, timers wait while it is open or the tab is hidden, and one toast can follow a task from saving to saved, or to failed with a retry.",
+      "category": "feedback",
+      "shelf": "current",
+      "tags": [
+        "toast",
+        "notification",
+        "undo",
+        "promise",
+        "swipe"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/toast.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:component",
+      "title": "Sheet",
+      "description": "A bottom sheet on phones that becomes a side panel on wide screens. Snap points, drag with real velocity, scrolling that hands over properly, and an optional question before unsaved changes are lost.",
+      "category": "feedback",
+      "shelf": "current",
+      "tags": [
+        "sheet",
+        "drawer",
+        "dialog",
+        "modal",
+        "side panel",
+        "bottom sheet"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/sheet.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "Press and hold for something that is hard to take back. The fill is the clock, letting go early springs back, and anyone who cannot hold can click twice instead. Undo can follow, with its time shown draining.",
+      "category": "feedback",
+      "shelf": "current",
+      "tags": [
+        "hold",
+        "confirm",
+        "destructive",
+        "undo",
+        "button"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/hold-button.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-flow",
+      "type": "registry:component",
+      "title": "Number Flow",
+      "description": "A number whose digits roll one by one to a new value. Handles currency, percent, units and compact notation, changes of sign and length, and interruption mid-roll. Screen readers get one plain number.",
+      "category": "data",
+      "shelf": "current",
+      "tags": [
+        "number",
+        "counter",
+        "intl",
+        "currency",
+        "animation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/number-flow.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/number-flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "A typed table with sorting, column resizing, a sticky header and first column, row selection with a bulk bar, expandable rows, and loading, empty and error states. In a narrow container it becomes a list with the same features.",
+      "category": "data",
+      "shelf": "current",
+      "tags": [
+        "table",
+        "sort",
+        "select",
+        "resize",
+        "responsive"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "A time series you read by moving over it. Drag, use two fingers or hold Shift to compare two moments. Gaps in the data stay gaps, axis ticks land on round values and clock times, and screen readers get the full table.",
+      "category": "data",
+      "shelf": "current",
+      "tags": [
+        "chart",
+        "time series",
+        "scrub",
+        "compare",
+        "svg"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:component",
+      "title": "Image Compare",
+      "description": "Two versions of a picture and a divider to pull across them. Drag, tap or use the arrow keys. Labels fade out as the divider reaches them.",
+      "category": "data",
+      "shelf": "current",
+      "tags": [
+        "before after",
+        "compare",
+        "slider",
+        "image"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/image-compare.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/image-compare.tsx"
+        }
+      ]
+    },
+    {
       "name": "split-text",
       "type": "registry:component",
       "title": "Split Text",
-      "description": "Reveals text per character or word on scroll into view with a staggered spring rise. Screen-reader safe via aria-label.",
-      "category": "text",
+      "description": "A headline that rises into place from behind each line. The real text stays in the page, so wrapping, kerning, selection and find stay native, and nothing is left over when it ends.",
+      "category": "type",
+      "shelf": "current",
       "tags": [
         "text",
+        "headline",
         "reveal",
-        "scroll",
-        "stagger"
+        "animation"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -81,519 +465,15 @@
       ]
     },
     {
-      "name": "shiny-text",
-      "type": "registry:component",
-      "title": "Shiny Text",
-      "description": "A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.",
-      "category": "text",
-      "tags": [
-        "text",
-        "shine",
-        "css"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/shiny-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/shiny-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "gradient-text",
-      "type": "registry:component",
-      "title": "Gradient Text",
-      "description": "An animated multi-stop gradient flows through the text. Pure CSS.",
-      "category": "text",
-      "tags": [
-        "text",
-        "gradient",
-        "css"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/gradient-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/gradient-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "count-up",
-      "type": "registry:component",
-      "title": "Count Up",
-      "description": "Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.",
-      "category": "text",
-      "tags": [
-        "text",
-        "number",
-        "counter",
-        "scroll"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/count-up.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/count-up.tsx"
-        }
-      ]
-    },
-    {
-      "name": "magnetic",
-      "type": "registry:component",
-      "title": "Magnetic",
-      "description": "Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "pointer",
-        "magnetic",
-        "hover"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/magnetic.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/magnetic.tsx"
-        }
-      ]
-    },
-    {
-      "name": "spotlight-card",
-      "type": "registry:component",
-      "title": "Spotlight Card",
-      "description": "A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "card",
-        "spotlight",
-        "pointer"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/spotlight-card.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/spotlight-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "tilt-card",
-      "type": "registry:component",
-      "title": "Tilt Card",
-      "description": "A 3D card that tilts toward the pointer with an optional moving glare. Flat and static for reduced-motion users.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "card",
-        "3d",
-        "tilt",
-        "glare"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/tilt-card.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/tilt-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "click-spark",
-      "type": "registry:component",
-      "title": "Click Spark",
-      "description": "Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "click",
-        "spark",
-        "canvas"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/click-spark.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/click-spark.tsx"
-        }
-      ]
-    },
-    {
-      "name": "dot-grid",
-      "type": "registry:component",
-      "title": "Dot Grid",
-      "description": "An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "background",
-        "canvas",
-        "pointer"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/dot-grid.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/dot-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "star-border",
-      "type": "registry:component",
-      "title": "Star Border",
-      "description": "Two soft glints travel continuously around the border of any element. Pure CSS.",
-      "category": "components",
-      "tags": [
-        "components",
-        "button",
-        "border",
-        "css"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/star-border.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/star-border.tsx"
-        }
-      ]
-    },
-    {
-      "name": "dock",
-      "type": "registry:component",
-      "title": "Dock",
-      "description": "A macOS-style magnifying dock; items swell based on pointer distance. Renders as a toolbar.",
-      "category": "components",
-      "tags": [
-        "components",
-        "dock",
-        "magnify",
-        "nav"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/dock.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/dock.tsx"
-        }
-      ]
-    },
-    {
-      "name": "marquee",
-      "type": "registry:component",
-      "title": "Marquee",
-      "description": "A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.",
-      "category": "components",
-      "tags": [
-        "components",
-        "marquee",
-        "scroll",
-        "css"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/marquee.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/marquee.tsx"
-        }
-      ]
-    },
-    {
-      "name": "variable-proximity",
-      "type": "registry:component",
-      "title": "Variable Proximity",
-      "description": "Every letter's variable-font axes (weight, width, optical size, slant, or any custom axis) interpolate based on pointer distance. Fully configurable axes, radius, and falloff curve. Needs a variable font.",
-      "category": "text",
-      "tags": [
-        "text",
-        "variable-font",
-        "proximity",
-        "pointer",
-        "customizable"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/variable-proximity.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/variable-proximity.tsx"
-        }
-      ]
-    },
-    {
-      "name": "magnetic-text",
-      "type": "registry:component",
-      "title": "Magnetic Text",
-      "description": "Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.",
-      "category": "text",
-      "tags": [
-        "text",
-        "magnetic",
-        "spring",
-        "pointer",
-        "physics"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/magnetic-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/magnetic-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "gravity-text",
-      "type": "registry:component",
-      "title": "Gravity Text",
-      "description": "Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.",
-      "category": "text",
-      "tags": [
-        "text",
-        "gravity",
-        "physics",
-        "bounce",
-        "interactive"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/gravity-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/gravity-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "elastic-text",
-      "type": "registry:component",
-      "title": "Elastic Text",
-      "description": "Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.",
-      "category": "text",
-      "tags": [
-        "text",
-        "elastic",
-        "jelly",
-        "spring",
-        "physics"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/elastic-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/elastic-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scramble-text",
-      "type": "registry:component",
-      "title": "Scramble Text",
-      "description": "Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.",
-      "category": "text",
-      "tags": [
-        "text",
-        "scramble",
-        "decode",
-        "terminal",
-        "customizable"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/scramble-text.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/scramble-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "spring-mesh",
-      "type": "registry:component",
-      "title": "Spring Mesh",
-      "description": "An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.",
-      "category": "physics",
-      "tags": [
-        "physics",
-        "spring",
-        "mesh",
-        "canvas",
-        "interactive"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/spring-mesh.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/spring-mesh.tsx"
-        }
-      ]
-    },
-    {
-      "name": "cloth",
-      "type": "registry:component",
-      "title": "Cloth",
-      "description": "A real verlet-integrated fabric hanging from a pinned top edge under gravity. Grab any point and it folds, swings, and settles like cloth.",
-      "category": "physics",
-      "tags": [
-        "physics",
-        "verlet",
-        "cloth",
-        "drag",
-        "canvas"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/cloth.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/cloth.tsx"
-        }
-      ]
-    },
-    {
-      "name": "metaballs",
-      "type": "registry:component",
-      "title": "Metaballs",
-      "description": "A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.",
-      "category": "physics",
-      "tags": [
-        "physics",
-        "fluid",
-        "gooey",
-        "metaballs",
-        "pointer"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/metaballs.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/metaballs.tsx"
-        }
-      ]
-    },
-    {
-      "name": "holographic-card",
-      "type": "registry:component",
-      "title": "Holographic Card",
-      "description": "An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.",
-      "category": "interaction",
-      "tags": [
-        "interaction",
-        "card",
-        "holographic",
-        "foil",
-        "3d"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/holographic-card.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/holographic-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "text-reveal",
       "type": "registry:component",
       "title": "Text Reveal",
-      "description": "Words brighten one after another as the block scrolls through the viewport — a scroll-linked reading spotlight. Configurable dim/lit colors and edge softness.",
-      "category": "text",
+      "description": "A passage that darkens word by word in step with scrolling, one line of travel for one line of text. Words ahead stay readable. Works in the page or in any scroll container.",
+      "category": "type",
+      "shelf": "current",
       "tags": [
         "text",
         "scroll",
-        "reveal",
         "reading"
       ],
       "dependencies": [],
@@ -610,15 +490,44 @@
       ]
     },
     {
-      "name": "rope",
+      "name": "variable-proximity",
       "type": "registry:component",
-      "title": "Rope",
-      "description": "A verlet-integrated rope hangs from a fixed anchor — grab it, drag it, and watch it swing and settle under gravity.",
-      "category": "physics",
+      "title": "Variable Proximity",
+      "description": "Letters gain weight near the pointer while the line keeps its exact length. Follows a finger, and inside a link or button keyboard focus runs the weight across once. Needs a variable font.",
+      "category": "type",
+      "shelf": "current",
       "tags": [
+        "text",
+        "variable font",
+        "hover",
+        "weight"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/variable-proximity.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/variable-proximity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cloth",
+      "type": "registry:component",
+      "title": "Cloth",
+      "description": "A hemmed piece of linen pinned to the wall. Pull it by any corner: a verlet simulation moves a lit mesh with woven texture, shadows in its folds and a matching shadow on the wall. Takes a picture as a print.",
+      "category": "object",
+      "shelf": "current",
+      "tags": [
+        "cloth",
+        "fabric",
+        "webgl",
         "physics",
-        "verlet",
-        "canvas",
+        "print",
         "drag"
       ],
       "dependencies": [],
@@ -628,59 +537,9 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/rope.tsx",
+          "path": "components/reactomega/cloth.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/rope.tsx"
-        }
-      ]
-    },
-    {
-      "name": "pendulum-wave",
-      "type": "registry:component",
-      "title": "Pendulum Wave",
-      "description": "A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.",
-      "category": "physics",
-      "tags": [
-        "physics",
-        "pendulum",
-        "wave",
-        "canvas"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/pendulum-wave.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/pendulum-wave.tsx"
-        }
-      ]
-    },
-    {
-      "name": "newtons-cradle",
-      "type": "registry:component",
-      "title": "Newton's Cradle",
-      "description": "An interactive Newton's cradle — pull an end ball back, release, and momentum transfers through the row to fling the far ball out.",
-      "category": "physics",
-      "tags": [
-        "physics",
-        "collision",
-        "momentum",
-        "canvas"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/newtons-cradle.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/newtons-cradle.tsx"
+          "target": "components/reactomega/cloth.tsx"
         }
       ]
     },
@@ -688,13 +547,16 @@
       "name": "water-ripple",
       "type": "registry:component",
       "title": "Water Ripple",
-      "description": "A height-field water surface where pointer input spawns ripples that spread, reflect off edges, and shade from the local height gradient.",
-      "category": "physics",
+      "description": "Shallow water over tiles, stone or your own picture. Drops fall where you touch; ripples bend the floor, focus sunlight into caustics on it and catch the sun.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
-        "physics",
         "water",
         "ripple",
-        "canvas"
+        "caustics",
+        "webgl",
+        "refraction",
+        "touch"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -710,16 +572,19 @@
       ]
     },
     {
-      "name": "gravity-wells",
+      "name": "newtons-cradle",
       "type": "registry:component",
-      "title": "Gravity Wells",
-      "description": "Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.",
-      "category": "physics",
+      "title": "Newton's Cradle",
+      "description": "Ray-traced steel balls on thin wires over a walnut base. Lift one to four and the same number leaves the other side, with slow natural damping and an optional click.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
+        "newton",
+        "cradle",
         "physics",
-        "particles",
-        "gravity",
-        "trails"
+        "webgl",
+        "steel",
+        "sound"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -728,23 +593,26 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/gravity-wells.tsx",
+          "path": "components/reactomega/newtons-cradle.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/gravity-wells.tsx"
+          "target": "components/reactomega/newtons-cradle.tsx"
         }
       ]
     },
     {
-      "name": "magnetic-field",
+      "name": "dial",
       "type": "registry:component",
-      "title": "Magnetic Field",
-      "description": "A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.",
-      "category": "physics",
+      "title": "Dial",
+      "description": "A machined knob with a printed scale. Turn it by the rim or drag up and down, hold Shift for a tenth of the speed, feel the detents, double-click to reset. Aluminium, black or brass, on a plain 2D canvas.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
-        "physics",
-        "magnetism",
-        "field",
-        "filings"
+        "dial",
+        "knob",
+        "rotary",
+        "slider",
+        "input",
+        "detent"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -753,23 +621,27 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/magnetic-field.tsx",
+          "path": "components/reactomega/dial.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/magnetic-field.tsx"
+          "target": "components/reactomega/dial.tsx"
         }
       ]
     },
     {
-      "name": "soft-body",
+      "name": "tilt-card",
       "type": "registry:component",
-      "title": "Soft Body",
-      "description": "A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.",
-      "category": "physics",
+      "title": "Tilt Card",
+      "description": "A printed card with real tooth, thickness and foil. The light stays put while the card tilts, so embossing and metal catch it, and the shadow is the card's own outline on the table. Children stay ordinary HTML.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
-        "physics",
-        "soft-body",
-        "springs",
-        "canvas"
+        "card",
+        "tilt",
+        "paper",
+        "foil",
+        "emboss",
+        "ticket",
+        "webgl"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -778,23 +650,26 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/soft-body.tsx",
+          "path": "components/reactomega/tilt-card.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/soft-body.tsx"
+          "target": "components/reactomega/tilt-card.tsx"
         }
       ]
     },
     {
-      "name": "plucked-string",
+      "name": "circular-gallery",
       "type": "registry:component",
-      "title": "Plucked String",
-      "description": "A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.",
-      "category": "physics",
+      "title": "Circular Gallery",
+      "description": "Prints standing on a turntable. Drag, flick or use the arrows; it glides to a stop with one facing you, while the rest soften and dim toward the back.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
-        "physics",
-        "string",
-        "wave",
-        "canvas"
+        "gallery",
+        "carousel",
+        "turntable",
+        "3d",
+        "drag",
+        "listbox"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -803,23 +678,25 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/plucked-string.tsx",
+          "path": "components/reactomega/circular-gallery.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/plucked-string.tsx"
+          "target": "components/reactomega/circular-gallery.tsx"
         }
       ]
     },
     {
-      "name": "falling-sand",
+      "name": "dock",
       "type": "registry:component",
-      "title": "Falling Sand",
-      "description": "A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.",
-      "category": "physics",
+      "title": "Dock",
+      "description": "A row of icons that swells under the pointer. The resting layout never changes, so neighbours glide apart without jitter. Labels on hover and focus, a lamp under anything that is open.",
+      "category": "object",
+      "shelf": "current",
       "tags": [
-        "physics",
-        "cellular-automaton",
-        "sand",
-        "canvas"
+        "dock",
+        "toolbar",
+        "launcher",
+        "magnify",
+        "spring"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -828,9 +705,9 @@
       ],
       "files": [
         {
-          "path": "components/reactomega/falling-sand.tsx",
+          "path": "components/reactomega/dock.tsx",
           "type": "registry:component",
-          "target": "components/reactomega/falling-sand.tsx"
+          "target": "components/reactomega/dock.tsx"
         }
       ]
     },
@@ -840,6 +717,7 @@
       "title": "Liquid Metal",
       "description": "A molten chrome surface that flows, catches light and dents away from the pointer. Two rounds of domain-warped FBM drive a height field; the normal is taken from finite differences each frame and lit with diffuse, specular and swept polish bands.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -866,6 +744,7 @@
       "title": "Thin Film",
       "description": "Iridescent soap-film sheen computed from real thin-film interference: phase is evaluated at three representative RGB wavelengths over a wobbling thickness field, so the fringe order is physical rather than a hue rotation. The pointer thins the film and shifts the bands.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -892,6 +771,7 @@
       "title": "Caustics",
       "description": "Underwater light caustics: a coordinate folded back on itself several times, each pass accumulating reciprocal distance, then gamma-crushed so only the focus filaments survive. The pointer disturbs the water above.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -918,6 +798,7 @@
       "title": "Halftone Gradient",
       "description": "A drifting multi-stop gradient rendered through a print screen — either angled per-channel dots with radius proportional to the square root of tone, or a computed 4x4 ordered Bayer matrix. The screen opens up under the pointer.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -945,6 +826,7 @@
       "title": "Volumetric Rays",
       "description": "God rays from a pointer-driven light source, integrated the classic way: march back toward the light sampling a drifting haze field and attenuating each step, with decay normalised by sample count so quality and brightness stay independent.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -971,6 +853,7 @@
       "title": "Curl Flow",
       "description": "Silk-like flowing bands from a curl-noise field. FBM acts as a stream function and the velocity is the perpendicular of its gradient, so the field is divergence-free by construction; coordinates advect along it and shade as anisotropic streamlines. The pointer injects a vortex.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -993,370 +876,12 @@
       ]
     },
     {
-      "name": "inertia-cursor",
-      "type": "registry:component",
-      "title": "Inertia Cursor",
-      "description": "Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.",
-      "category": "cursor",
-      "tags": [
-        "cursor",
-        "pointer",
-        "spring",
-        "blend"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/inertia-cursor.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/inertia-cursor.tsx"
-        }
-      ]
-    },
-    {
-      "name": "elastic-cursor",
-      "type": "registry:component",
-      "title": "Elastic Cursor",
-      "description": "A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.",
-      "category": "cursor",
-      "tags": [
-        "cursor",
-        "pointer",
-        "goo",
-        "elastic",
-        "svg"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/elastic-cursor.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/elastic-cursor.tsx"
-        }
-      ]
-    },
-    {
-      "name": "image-trail",
-      "type": "registry:component",
-      "title": "Image Trail",
-      "description": "Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.",
-      "category": "cursor",
-      "tags": [
-        "cursor",
-        "pointer",
-        "trail",
-        "images",
-        "hover"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/image-trail.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/image-trail.tsx"
-        }
-      ]
-    },
-    {
-      "name": "pixel-trail",
-      "type": "registry:component",
-      "title": "Pixel Trail",
-      "description": "A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.",
-      "category": "cursor",
-      "tags": [
-        "cursor",
-        "pointer",
-        "canvas",
-        "pixels",
-        "trail"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/pixel-trail.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/pixel-trail.tsx"
-        }
-      ]
-    },
-    {
-      "name": "crosshair",
-      "type": "registry:component",
-      "title": "Crosshair",
-      "description": "A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.",
-      "category": "cursor",
-      "tags": [
-        "cursor",
-        "pointer",
-        "crosshair",
-        "snapping",
-        "instrument"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/crosshair.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/crosshair.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scroll-stack",
-      "type": "registry:component",
-      "title": "Scroll Stack",
-      "description": "Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.",
-      "category": "scroll",
-      "tags": [
-        "scroll",
-        "sticky",
-        "cards",
-        "stack"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/scroll-stack.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/scroll-stack.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scroll-velocity",
-      "type": "registry:component",
-      "title": "Scroll Velocity",
-      "description": "A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.",
-      "category": "scroll",
-      "tags": [
-        "scroll",
-        "velocity",
-        "marquee",
-        "skew"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/scroll-velocity.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/scroll-velocity.tsx"
-        }
-      ]
-    },
-    {
-      "name": "parallax-layers",
-      "type": "registry:component",
-      "title": "Parallax Layers",
-      "description": "Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.",
-      "category": "scroll",
-      "tags": [
-        "scroll",
-        "parallax",
-        "depth",
-        "layers"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/parallax-layers.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/parallax-layers.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scroll-scene",
-      "type": "registry:component",
-      "title": "Scroll Scene",
-      "description": "Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.",
-      "category": "scroll",
-      "tags": [
-        "scroll",
-        "pin",
-        "scrub",
-        "progress",
-        "render-prop"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/scroll-scene.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/scroll-scene.tsx"
-        }
-      ]
-    },
-    {
-      "name": "card-swap",
-      "type": "registry:component",
-      "title": "Card Swap",
-      "description": "A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.",
-      "category": "components",
-      "tags": [
-        "components",
-        "cards",
-        "3d",
-        "carousel"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/card-swap.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/card-swap.tsx"
-        }
-      ]
-    },
-    {
-      "name": "gooey-nav",
-      "type": "registry:component",
-      "title": "Gooey Nav",
-      "description": "A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.",
-      "category": "components",
-      "tags": [
-        "components",
-        "nav",
-        "goo",
-        "svg",
-        "tabs"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/gooey-nav.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/gooey-nav.tsx"
-        }
-      ]
-    },
-    {
-      "name": "bento-grid",
-      "type": "registry:component",
-      "title": "Bento Grid",
-      "description": "A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.",
-      "category": "components",
-      "tags": [
-        "components",
-        "bento",
-        "grid",
-        "spotlight",
-        "tilt"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/bento-grid.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/bento-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "elastic-slider",
-      "type": "registry:component",
-      "title": "Elastic Slider",
-      "description": "A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.",
-      "category": "components",
-      "tags": [
-        "components",
-        "slider",
-        "input",
-        "elastic",
-        "a11y"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/elastic-slider.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/elastic-slider.tsx"
-        }
-      ]
-    },
-    {
-      "name": "circular-gallery",
-      "type": "registry:component",
-      "title": "Circular Gallery",
-      "description": "Items arranged around a horizontal cylinder that you drag to spin, with inertia on release and optional snapping to the nearest item. Drag is converted through arc length so tracking is one-to-one at any radius, and items past the horizon dim and stop taking pointer events.",
-      "category": "components",
-      "tags": [
-        "components",
-        "gallery",
-        "carousel",
-        "3d",
-        "drag"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
-        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
-      ],
-      "files": [
-        {
-          "path": "components/reactomega/circular-gallery.tsx",
-          "type": "registry:component",
-          "target": "components/reactomega/circular-gallery.tsx"
-        }
-      ]
-    },
-    {
       "name": "refracted-glass",
       "type": "registry:component",
       "title": "Refracted Glass",
       "description": "A thick bevelled glass panel over a procedural backdrop. The view ray is refracted through the slab with a different index per RGB channel, so the bevel carries real chromatic dispersion, and a Schlick Fresnel term brightens the rim where the surface turns away.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1384,6 +909,7 @@
       "title": "Brushed Metal",
       "description": "Machined metal, still and precise — the opposite register to liquid-metal's flow. An anisotropic GGX lobe with Smith-correlated shadowing runs over a brush-direction field, so the highlight stretches perpendicular to the grain. Linear or radial (engine-turned) finishes.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1411,6 +937,7 @@
       "title": "Moiré Weave",
       "description": "Two rigid lattices at a small relative angle, beating against each other at their true difference frequency. Every cosine is band-limited by an exact box filter, so the pattern dissolves into its own mean grey as the period approaches two pixels instead of aliasing into noise.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1438,6 +965,7 @@
       "title": "Velvet Sheen",
       "description": "Soft fabric: an Ashikhmin velvet lobe gated by an inverted Fresnel, so the cloth is brightest at grazing angles and dark facing the viewer. Fibre rank modulates the sheen itself, and the drape comes from wandering the phase and amplitude of a gather train rather than adding noise to the height.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1465,6 +993,7 @@
       "title": "Translucent Wax",
       "description": "Light travelling through a solid rather than off it: a back-lit slab of banded stone. The interior light path is marched to accumulate thickness, attenuated by Beer–Lambert with wrapped diffuse and a forward-scatter lobe, so the ground edge glows and the body goes deep.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1492,6 +1021,7 @@
       "title": "Diffraction Grating",
       "description": "The optics behind a CD surface: the grating equation places spectral orders by solving d·sinθ = mλ for wavelength per order, giving sharp rainbow lines rather than broad fringes. Higher orders are dimmer and wash toward white, over a band-limited pressed ruling.",
       "category": "shader",
+      "shelf": "current",
       "tags": [
         "shader",
         "webgl",
@@ -1510,6 +1040,951 @@
           "path": "components/reactomega/diffraction-grating.tsx",
           "type": "registry:component",
           "target": "components/reactomega/diffraction-grating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shiny-text",
+      "type": "registry:component",
+      "title": "Shiny Text",
+      "description": "A soft highlight sweeps across text on a loop. Pure CSS, zero dependencies.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "shine",
+        "css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/shiny-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/shiny-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gradient-text",
+      "type": "registry:component",
+      "title": "Gradient Text",
+      "description": "An animated multi-stop gradient flows through the text. Pure CSS.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "gradient",
+        "css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/gradient-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/gradient-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:component",
+      "title": "Count Up",
+      "description": "Rolls a number from a start to a target with ease-out, optionally when scrolled into view. tabular-nums prevents width jitter.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "number",
+        "counter",
+        "scroll"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/count-up.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/count-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic",
+      "type": "registry:component",
+      "title": "Magnetic",
+      "description": "Wraps any element so it drifts toward the pointer and springs back on leave. Mouse-only, reduced-motion safe.",
+      "category": "interaction",
+      "shelf": "classic",
+      "tags": [
+        "interaction",
+        "pointer",
+        "magnetic",
+        "hover"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/magnetic.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/magnetic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "description": "A card with a soft radial spotlight that tracks the pointer and fades on enter/leave.",
+      "category": "interaction",
+      "shelf": "classic",
+      "tags": [
+        "interaction",
+        "card",
+        "spotlight",
+        "pointer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/spotlight-card.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/spotlight-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "click-spark",
+      "type": "registry:component",
+      "title": "Click Spark",
+      "description": "Emits a radial spark burst from the exact click point on a self-clearing canvas overlay.",
+      "category": "interaction",
+      "shelf": "classic",
+      "tags": [
+        "interaction",
+        "click",
+        "spark",
+        "canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/click-spark.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/click-spark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-grid",
+      "type": "registry:component",
+      "title": "Dot Grid",
+      "description": "An interactive dot field that lights up and swells around the pointer. A modern, non-cosmic backdrop.",
+      "category": "interaction",
+      "shelf": "classic",
+      "tags": [
+        "interaction",
+        "background",
+        "canvas",
+        "pointer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/dot-grid.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/dot-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-border",
+      "type": "registry:component",
+      "title": "Star Border",
+      "description": "Two soft glints travel continuously around the border of any element. Pure CSS.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "button",
+        "border",
+        "css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/star-border.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/star-border.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "A seamless infinite scroller (horizontal or vertical) with edge fade and pause-on-hover.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "marquee",
+        "scroll",
+        "css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-text",
+      "type": "registry:component",
+      "title": "Magnetic Text",
+      "description": "Every letter is independently magnetic, springing toward the pointer and easing back with real spring physics. Configurable strength, radius, stiffness, damping.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "magnetic",
+        "spring",
+        "pointer",
+        "physics"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/magnetic-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/magnetic-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gravity-text",
+      "type": "registry:component",
+      "title": "Gravity Text",
+      "description": "Letters detach and fall under real gravity, bounce off the floor with friction, then reassemble. Configurable gravity, bounce, friction, scatter, and trigger.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "gravity",
+        "physics",
+        "bounce",
+        "interactive"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/gravity-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/gravity-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-text",
+      "type": "registry:component",
+      "title": "Elastic Text",
+      "description": "Letters swell and lift with a springy, overshooting jelly squash-and-stretch as the pointer passes. Configurable stiffness, damping, scale, lift, radius.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "elastic",
+        "jelly",
+        "spring",
+        "physics"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/elastic-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/elastic-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:component",
+      "title": "Scramble Text",
+      "description": "Letters churn through random glyphs and lock in left-to-right like a decoding terminal. Configurable charset, speed, reveal wipe, and trigger.",
+      "category": "text",
+      "shelf": "classic",
+      "tags": [
+        "text",
+        "scramble",
+        "decode",
+        "terminal",
+        "customizable"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/scramble-text.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/scramble-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spring-mesh",
+      "type": "registry:component",
+      "title": "Spring Mesh",
+      "description": "An elastic lattice: every node is sprung to rest and coupled to its neighbors, so pressing the pointer sends real waves rippling outward that settle naturally.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "spring",
+        "mesh",
+        "canvas",
+        "interactive"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/spring-mesh.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/spring-mesh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metaballs",
+      "type": "registry:component",
+      "title": "Metaballs",
+      "description": "A gooey fluid that flows toward the pointer and merges with surface-tension feel via an SVG goo filter. Configurable count, color, size, and viscosity.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "fluid",
+        "gooey",
+        "metaballs",
+        "pointer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/metaballs.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/metaballs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "holographic-card",
+      "type": "registry:component",
+      "title": "Holographic Card",
+      "description": "An iridescent holo-foil card: a rainbow sheen and bright glare track the pointer with a color-dodge blend, over a subtle 3D tilt. Configurable tilt, intensity, and foil colors.",
+      "category": "interaction",
+      "shelf": "classic",
+      "tags": [
+        "interaction",
+        "card",
+        "holographic",
+        "foil",
+        "3d"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/holographic-card.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/holographic-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rope",
+      "type": "registry:component",
+      "title": "Rope",
+      "description": "A verlet-integrated rope hangs from a fixed anchor — grab it, drag it, and watch it swing and settle under gravity.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "verlet",
+        "canvas",
+        "drag"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/rope.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/rope.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pendulum-wave",
+      "type": "registry:component",
+      "title": "Pendulum Wave",
+      "description": "A row of pendulums with subtly increasing lengths drift in and out of phase to form the classic traveling pendulum-wave pattern.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "pendulum",
+        "wave",
+        "canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/pendulum-wave.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/pendulum-wave.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gravity-wells",
+      "type": "registry:component",
+      "title": "Gravity Wells",
+      "description": "Hundreds of particles orbit the pointer as a 1/dist^2 gravity well, leaving luminous trails via per-frame translucent fade.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "particles",
+        "gravity",
+        "trails"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/gravity-wells.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/gravity-wells.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-field",
+      "type": "registry:component",
+      "title": "Magnetic Field",
+      "description": "A grid of iron-filing segments that re-orient along a dipole field anchored at the pointer, with length and brightness scaling by proximity.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "magnetism",
+        "field",
+        "filings"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/magnetic-field.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/magnetic-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "soft-body",
+      "type": "registry:component",
+      "title": "Soft Body",
+      "description": "A poke-able jelly blob held in a circle by perimeter, radius, and pressure springs that wobbles and recovers when you squish it with the pointer.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "soft-body",
+        "springs",
+        "canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/soft-body.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/soft-body.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plucked-string",
+      "type": "registry:component",
+      "title": "Plucked String",
+      "description": "A string pinned at both ends that you grab and pluck, then watch vibrate with a realistic decaying wave driven by neighbor-averaging physics.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "string",
+        "wave",
+        "canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/plucked-string.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/plucked-string.tsx"
+        }
+      ]
+    },
+    {
+      "name": "falling-sand",
+      "type": "registry:component",
+      "title": "Falling Sand",
+      "description": "A falling-sand cellular automaton where dragging the pointer pours colored grains that fall and slide diagonally into realistic piling mounds.",
+      "category": "physics",
+      "shelf": "classic",
+      "tags": [
+        "physics",
+        "cellular-automaton",
+        "sand",
+        "canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/falling-sand.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/falling-sand.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inertia-cursor",
+      "type": "registry:component",
+      "title": "Inertia Cursor",
+      "description": "Replaces the native cursor with an exact dot plus a ring that lags on a spring, growing over anything matching a selector. Hover is delegated from the document so late-mounted elements work, and difference blending keeps it visible on any background.",
+      "category": "cursor",
+      "shelf": "classic",
+      "tags": [
+        "cursor",
+        "pointer",
+        "spring",
+        "blend"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/inertia-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/inertia-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-cursor",
+      "type": "registry:component",
+      "title": "Elastic Cursor",
+      "description": "A gooey cursor that stretches along its own velocity vector and squashes perpendicular so its area is conserved exactly, rotating into the direction of travel and settling back to a circle at rest. Optional trailing blobs are welded together by an SVG goo filter.",
+      "category": "cursor",
+      "shelf": "classic",
+      "tags": [
+        "cursor",
+        "pointer",
+        "goo",
+        "elastic",
+        "svg"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/elastic-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/elastic-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:component",
+      "title": "Image Trail",
+      "description": "Drops images along the pointer's path as it crosses a container, each fading and scaling out. Emission is thresholded by distance travelled rather than by event, with the remainder carried between events, so spacing stays even at any speed.",
+      "category": "cursor",
+      "shelf": "classic",
+      "tags": [
+        "cursor",
+        "pointer",
+        "trail",
+        "images",
+        "hover"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/image-trail.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/image-trail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-trail",
+      "type": "registry:component",
+      "title": "Pixel Trail",
+      "description": "A canvas grid whose cells ignite under the pointer and decay exponentially into a dissolving comet trail. The path between the previous and current position is walked at sub-cell steps, so a fast flick still lights a continuous line.",
+      "category": "cursor",
+      "shelf": "classic",
+      "tags": [
+        "cursor",
+        "pointer",
+        "canvas",
+        "pixels",
+        "trail"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/pixel-trail.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/pixel-trail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crosshair",
+      "type": "registry:component",
+      "title": "Crosshair",
+      "description": "A precision overlay: full-bleed hairlines, a centre reticle and a live monospace coordinate readout that snap to nearby targets. Distance is measured point-to-rectangle so hovering a target always locks, and one smoothstepped scalar drives the whole engage.",
+      "category": "cursor",
+      "shelf": "classic",
+      "tags": [
+        "cursor",
+        "pointer",
+        "crosshair",
+        "snapping",
+        "instrument"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/crosshair.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/crosshair.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-stack",
+      "type": "registry:component",
+      "title": "Scroll Stack",
+      "description": "Cards that stack into a deck as you scroll, pinned with native sticky positioning. Each card's depth is the running sum of how far the later cards have travelled, so the scale, dim and blur are continuous rather than stepped, and the front card always stays clean.",
+      "category": "scroll",
+      "shelf": "classic",
+      "tags": [
+        "scroll",
+        "sticky",
+        "cards",
+        "stack"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/scroll-stack.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/scroll-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-velocity",
+      "type": "registry:component",
+      "title": "Scroll Velocity",
+      "description": "A seamless row that drifts at a base speed but is driven by scroll velocity, skewing as it lurches and easing back to baseline when you stop. Velocity is smoothed with a time-constant decay, so the feel is identical at 60Hz and 120Hz.",
+      "category": "scroll",
+      "shelf": "classic",
+      "tags": [
+        "scroll",
+        "velocity",
+        "marquee",
+        "skew"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/scroll-velocity.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/scroll-velocity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parallax-layers",
+      "type": "registry:component",
+      "title": "Parallax Layers",
+      "description": "Depth layers that drift at different rates as a section crosses the viewport, with optional scale and blur on distant layers. Progress is normalised against the section's own centre, so the composition is neutral exactly when the section is centred.",
+      "category": "scroll",
+      "shelf": "classic",
+      "tags": [
+        "scroll",
+        "parallax",
+        "depth",
+        "layers"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/parallax-layers.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/parallax-layers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-scene",
+      "type": "registry:component",
+      "title": "Scroll Scene",
+      "description": "Pins a section and exposes its scrub progress from 0 to 1 through a render prop, plus a live CSS custom property and a per-frame callback. Travel is derived from the measured spacer and pinned heights, so there is no viewport constant to get wrong.",
+      "category": "scroll",
+      "shelf": "classic",
+      "tags": [
+        "scroll",
+        "pin",
+        "scrub",
+        "progress",
+        "render-prop"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/scroll-scene.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/scroll-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-swap",
+      "type": "registry:component",
+      "title": "Card Swap",
+      "description": "A 3D deck where the front card peels away and the stack advances on an interval or on click. Every slot is a pure function of a card's distance from the front, so CSS transitions do all the interpolation; it pauses on hover and focus and announces changes politely.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "cards",
+        "3d",
+        "carousel"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/card-swap.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/card-swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gooey-nav",
+      "type": "registry:component",
+      "title": "Gooey Nav",
+      "description": "A pill navigation whose liquid indicator stretches as it travels between items and settles into a single pill, fused by an SVG goo filter. Real buttons with roving tabindex and arrow-key movement; labels stay outside the filter so text remains crisp.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "nav",
+        "goo",
+        "svg",
+        "tabs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/gooey-nav.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/gooey-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:component",
+      "title": "Bento Grid",
+      "description": "A bento layout where the grid owns the only pointer listener and publishes shared coordinates as inherited custom properties, so the spotlight is pure CSS and continuous across gutters no matter how many tiles there are. Tiles add proximity glow and a subtle tilt.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "bento",
+        "grid",
+        "spotlight",
+        "tilt"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/bento-grid.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/bento-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:component",
+      "title": "Elastic Slider",
+      "description": "A slider whose rail stretches like rubber past either end with exponentially diminishing overshoot, then springs back on release. Implements the full slider ARIA contract with arrow, page, home and end keys, pointer capture and touch support.",
+      "category": "components",
+      "shelf": "classic",
+      "tags": [
+        "components",
+        "slider",
+        "input",
+        "elastic",
+        "a11y"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/utils.json",
+        "https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/reactomega/elastic-slider.tsx",
+          "type": "registry:component",
+          "target": "components/reactomega/elastic-slider.tsx"
         }
       ]
     }

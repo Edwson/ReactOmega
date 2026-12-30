@@ -1,7 +1,7 @@
 {
   "name": "reactomega",
-  "version": "1.2.0",
-  "description": "The AI-native React component registry \u2014 premium, accessible, reduced-motion-safe motion, interaction & physics components, installable by humans and AI agents via a CLI, shadcn, or an MCP server.",
+  "version": "2.0.0",
+  "description": "36 React components you copy into your project and own: controls, feedback, data, type, objects and WebGL materials. Install with a CLI, shadcn or an MCP server.",
   "keywords": [
     "react",
     "components",
@@ -31,7 +31,7 @@
     "type": "git",
     "url": "git+https://github.com/Edwson/ReactOmega.git"
   },
-  "homepage": "https://github.com/Edwson/ReactOmega#readme",
+  "homepage": "https://edwson.github.io/ReactOmega/",
   "bin": {
     "reactomega": "cli/index.mjs",
     "reactomega-mcp": "mcp/server.mjs"
