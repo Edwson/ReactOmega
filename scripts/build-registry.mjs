@@ -118,7 +118,7 @@ lines.push(`> AI-native React component registry — premium, accessible, reduce
 lines.push("");
 lines.push("## Install a component");
 lines.push("```");
-lines.push("npx reactomega add <name>            # the ReactOmega CLI");
+lines.push("npx -y github:Edwson/ReactOmega add <name>            # the ReactOmega CLI");
 lines.push(`npx shadcn@latest add ${BASE}/<name>.json   # via shadcn`);
 lines.push("```");
 lines.push("Every component is a self-contained file copied into your project (you own the code). They use Tailwind + a tiny cn() helper, honor prefers-reduced-motion, and are screen-reader aware.");
