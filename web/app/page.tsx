@@ -1,166 +1,78 @@
-"use client";
-
 import Link from "next/link";
-import { Nav } from "@/components/site/nav";
-import { CopyButton } from "@/components/site/copy-button";
-import { InView } from "@/components/site/in-view";
-import { DotGrid } from "@/components/reactomega/dot-grid";
-import { MagneticText } from "@/components/reactomega/magnetic-text";
-import { GradientText } from "@/components/reactomega/gradient-text";
-import { ShinyText } from "@/components/reactomega/shiny-text";
-import { VariableProximity } from "@/components/reactomega/variable-proximity";
-import { GravityText } from "@/components/reactomega/gravity-text";
-import { SpringMesh } from "@/components/reactomega/spring-mesh";
-import { Metaballs } from "@/components/reactomega/metaballs";
-import { LiquidMetal } from "@/components/reactomega/liquid-metal";
-import { ThinFilm } from "@/components/reactomega/thin-film";
-import { CurlFlow } from "@/components/reactomega/curl-flow";
-import { Caustics } from "@/components/reactomega/caustics";
-import { DEMOS } from "@/components/site/demos";
+import { Cell, Row } from "@/components/site/cell";
+import { Code } from "@/components/site/copy";
+import { Materials } from "@/components/site/materials-strip";
+import { gut } from "@/components/site/gut";
+import { Stage } from "@/components/site/stage";
+import { ThemeLab } from "@/components/site/theme-lab";
+import { CURRENT } from "@/lib/site";
 
-const FEATURED = [
-  { title: "variable-proximity", node: <div className="flex h-full w-full items-center justify-center"><VariableProximity text="Hover me" className="text-3xl font-extrabold" /></div> },
-  { title: "gravity-text", node: <div className="flex h-full w-full items-center justify-center"><GravityText text="Let it fall" trigger="hover" className="text-2xl font-bold" /></div> },
-  { title: "liquid-metal", node: <LiquidMetal /> },
-  { title: "spring-mesh", node: <SpringMesh /> },
-  { title: "metaballs", node: <Metaballs /> },
-];
-
-const SHADERS = [
-  { title: "thin-film", blurb: "Real thin-film interference, not a hue rotation.", node: <ThinFilm /> },
-  { title: "curl-flow", blurb: "Divergence-free curl noise, advected into silk.", node: <CurlFlow /> },
-  { title: "caustics", blurb: "Folded coordinates focused into light filaments.", node: <Caustics /> },
-];
-
-const WHY = [
-  { h: "You own the code", p: "Like shadcn/ui, every component is one self-contained file copied into your repo. No black-box package, no lock-in." },
-  { h: "AI-native", p: "A machine-readable registry + an MCP server, so AI agents (Claude, Cursor) install components with structured contracts — not just humans reading docs." },
-  { h: "Accessible by contract", p: "Every component honors prefers-reduced-motion and is screen-reader aware. It's a test, not a footnote." },
-];
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="wide text-[clamp(32px,4.2vw,62px)]">{children}</h2>;
 
 export default function Home() {
   return (
     <main>
-      <Nav />
-
-      {/* hero */}
-      <section className="relative flex min-h-[88vh] items-center justify-center overflow-hidden px-5">
-        <div className="absolute inset-0 opacity-60">
-          <DotGrid gap={34} radius={150} />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#06060a]" />
-
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-neutral-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-            AI-native React registry · {DEMOS.length} components
-          </span>
-
-          <h1 className="mt-7 select-none text-7xl font-black tracking-tight sm:text-8xl">
-            <MagneticText text="ReactΩ" strength={22} />
-          </h1>
-
-          <div className="mt-4 text-2xl font-bold sm:text-3xl">
-            <GradientText speed={7}>Motion · Interaction · Physics</GradientText>
-          </div>
-
-          <p className="mx-auto mt-5 max-w-xl text-balance text-neutral-400">
-            Premium, accessible React components you copy into your project — installable in one line by{" "}
-            <span className="text-neutral-200">humans and AI agents</span>. Novel kinetic typography and tactile,
-            real-physics interactions. A different lane from cosmic canvas libraries.
+      <section className={`${gut} grid items-center gap-x-12 gap-y-6 pb-20 pt-8 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:pb-28 lg:pt-4`}>
+        <div>
+          <h1 className="wide text-[clamp(44px,6.1vw,98px)]">React components you keep</h1>
+          <p className="mt-6 max-w-[32em] text-[19px] leading-[1.5]">
+            {CURRENT.length} of them, for forms, tables, feedback and the odd steel ball. Each one is a single file that gets copied into your project. After that it’s your code, and nothing updates behind your back.
           </p>
+          <div className="mt-7 max-w-[560px]"><Code>npx -y github:Edwson/ReactOmega add date-range</Code></div>
+          <p className="mt-5"><Link className="lnk font-medium" href="/components">See all {CURRENT.length} components</Link></p>
+        </div>
+        <Stage name="newtons-cradle" className="h-[440px] lg:h-[600px]" />
+      </section>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href="/components"
-              className="rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-violet-500"
-            >
-              Browse components →
-            </Link>
-            <CopyButton text="npx -y github:Edwson/ReactOmega add magnetic-text spring-mesh" className="px-4 py-3 text-sm" />
-          </div>
+      <section className={`${gut} grid gap-14 pb-28`}>
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-14"><H>The ones people use all day</H><p className="max-w-[34em] self-end">These are working examples from a seed library, a guest house, a museum and a bakery. Use the keyboard, or try to break them. Empty, failed and half-finished states are part of each component.</p></div>
+        <Row><Cell name="command-menu" /><Cell name="date-range" /></Row>
+        <Row><Cell name="data-table" span={7} /><Cell name="toast" span={5} /></Row>
+        <Row><Cell name="hold-button" span={5} /><Cell name="image-compare" span={7} /></Row>
+      </section>
 
-          <div className="mt-7 flex items-center justify-center gap-2 text-xs text-neutral-500">
-            <ShinyText text="install with" />
-            {["CLI", "shadcn", "MCP"].map((t) => (
-              <span key={t} className="rounded-md border border-white/10 px-2 py-1 font-mono text-neutral-300">
-                {t}
-              </span>
-            ))}
-          </div>
+      <section className="border-t border-[var(--ro-line)] pt-20">
+        <div className={`${gut} grid gap-14 pb-28`}>
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-14"><H>The ones with some weight</H><p className="max-w-[34em] self-end">Pull the towel, turn the knob, spin the prints. They’re made with cloth simulation, ray tracing and plain canvas, and none of them needs an animation library.</p></div>
+          <Row><Cell name="cloth" /><Cell name="dial" /></Row>
+          <Row><Cell name="circular-gallery" span={5} /><Cell name="tilt-card" span={7} /></Row>
         </div>
       </section>
 
-      {/* why */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {WHY.map((w) => (
-            <div key={w.h} className="rounded-2xl border border-white/10 bg-neutral-950 p-6">
-              <h3 className="text-lg font-semibold">{w.h}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{w.p}</p>
-            </div>
-          ))}
+      <section>
+        <Materials />
+        <div className={`${gut} grid gap-4 pb-28 pt-8 lg:grid-cols-2 lg:gap-14`}><H>Twelve materials</H><p className="max-w-[34em] self-end">Backgrounds that behave like glass, wax, velvet or brushed metal. They stop drawing when they’re off screen, and hold one still frame for people who’ve asked for less motion.</p></div>
+      </section>
+
+      <section className="border-t border-[var(--ro-line)] pt-20">
+        <div className={`${gut} grid gap-12 pb-28`}>
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-14"><H>Make them look like yours</H><p className="max-w-[34em] self-end">Eleven CSS variables carry the colours and the corners. Set them once and every component follows, in light and dark.</p></div>
+          <ThemeLab />
         </div>
       </section>
 
-      {/* featured live */}
-      <section className="mx-auto max-w-6xl px-5 pb-24">
-        <div className="mb-6 flex items-end justify-between">
-          <h2 className="text-2xl font-bold">A few, live</h2>
-          <Link href="/components" className="text-sm text-violet-400 hover:text-violet-300">
-            See all {DEMOS.length} →
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED.map((f) => (
-            <Link
-              key={f.title}
-              href="/components"
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 transition-colors hover:border-violet-500/40"
-            >
-              <InView className="relative h-44 w-full">{f.node}</InView>
-              <div className="border-t border-white/10 px-4 py-3 font-mono text-xs text-neutral-400 group-hover:text-neutral-200">
-                {f.title}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* shaders — the v1.1 headline, and the reason the zero-dependency claim is worth something */}
-      <section className="border-t border-white/10 bg-[#08080e]">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-2xl font-bold">Shaders, without a shader library</h2>
-              <p className="mt-2 max-w-xl text-sm text-neutral-400">
-                Six full-screen fragment shaders on hand-written GLSL and raw WebGL2 — no ogl, no three, still zero
-                runtime dependencies. A shared <span className="font-mono text-neutral-300">useShader</span> primitive
-                owns sizing, off-screen suspension, context-loss recovery and the still frame reduced-motion users get.
-              </p>
-            </div>
-            <Link href="/components" className="shrink-0 text-sm text-violet-400 hover:text-violet-300">
-              All six →
-            </Link>
+      <section className="border-t border-[var(--ro-line)] pt-20">
+        <div className={`${gut} grid gap-x-14 gap-y-8 pb-10 [&>*]:min-w-0 lg:grid-cols-2`}>
+          <div className="grid content-start gap-5 [&>*]:min-w-0">
+            <H>An AI agent can install them too</H>
+            <p className="max-w-[34em]">Add the server once. Then ask in your own words, and the agent looks up what exists and gets the exact files, including the small helpers a component needs. It doesn’t have to guess from a web page.</p>
+            <p><Link className="lnk font-medium" href="/how-to-use">Set it up in Claude Code, Claude Desktop or Cursor</Link></p>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {SHADERS.map((sh) => (
-              <div key={sh.title} className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-950">
-                <InView className="relative h-56 w-full">{sh.node}</InView>
-                <div className="border-t border-white/10 px-4 py-3">
-                  <div className="font-mono text-xs text-neutral-300">{sh.title}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-500">{sh.blurb}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid content-start gap-3 [&>*]:min-w-0">
+            <p className="text-[19px]">“Add a date range picker to the booking page.”</p>
+            <Code>{`{
+  "name": "date-range",
+  "npmInstall": "npm install clsx tailwind-merge",
+  "files": [
+    "lib/utils.ts",
+    "hooks/use-prefers-reduced-motion.ts",
+    "components/reactomega/date-range.tsx"
+  ]
+}`}</Code>
+            <p className="text-[15px] text-[var(--ro-muted)]">What the server sends back, shortened. The real answer includes the contents of each file.</p>
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-white/10 py-10 text-center text-sm text-neutral-500">
-        MIT © <a className="hover:text-white" href="https://www.edwson.com">Ed Chen</a> · the AI-native React component
-        registry · <a className="hover:text-white" href="https://github.com/Edwson/ReactOmega">GitHub</a>
-      </footer>
     </main>
   );
 }
