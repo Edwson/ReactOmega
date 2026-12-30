@@ -8,7 +8,7 @@ the code. It targets **React + TypeScript + Tailwind**.
 
 ```bash
 # the ReactOmega CLI
-npx reactomega add split-text magnetic tilt-card
+npx -y github:Edwson/ReactOmega add split-text magnetic tilt-card
 
 # …or via shadcn (works the moment the registry is published)
 npx shadcn@latest add https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/split-text.json
@@ -20,8 +20,8 @@ primitives: `lib/utils.ts` (the `cn()` helper) and `hooks/use-prefers-reduced-mo
 Browse what's available:
 
 ```bash
-npx reactomega list
-npx reactomega list --category interaction
+npx -y github:Edwson/ReactOmega list
+npx -y github:Edwson/ReactOmega list --category interaction
 ```
 
 ## 2. Install the peer packages

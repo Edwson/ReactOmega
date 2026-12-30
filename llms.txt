@@ -4,7 +4,7 @@
 
 ## Install a component
 ```
-npx reactomega add <name>            # the ReactOmega CLI
+npx -y github:Edwson/ReactOmega add <name>            # the ReactOmega CLI
 npx shadcn@latest add https://cdn.jsdelivr.net/gh/Edwson/ReactOmega@main/public/r/<name>.json   # via shadcn
 ```
 Every component is a self-contained file copied into your project (you own the code). They use Tailwind + a tiny cn() helper, honor prefers-reduced-motion, and are screen-reader aware.

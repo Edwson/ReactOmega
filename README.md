@@ -54,7 +54,6 @@ npx -y github:Edwson/ReactOmega list                  # browse everything
 npx -y github:Edwson/ReactOmega list --category text  # filter by category
 ```
 
-> After an optional `npm publish`, these shorten to `npx reactomega add …` / `npx reactomega list`.
 
 ---
 
