@@ -19,6 +19,7 @@
   ],
   "meta": {
     "category": "physics",
+    "shelf": "classic",
     "tags": [
       "physics",
       "verlet",
