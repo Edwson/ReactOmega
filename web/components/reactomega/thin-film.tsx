@@ -14,7 +14,7 @@ export interface ThinFilmProps {
   saturation?: number;
   /** Zoom of the thickness field — higher gives tighter fringes. @default 1.9 */
   scale?: number;
-  /** Colour the whole film is biased toward. @default "#7b6cff" */
+  /** Colour the whole film is biased toward. @default "#3f8f7a" */
   tint?: string;
 }
 
@@ -39,7 +39,7 @@ export function ThinFilm({
   speed = 1,
   saturation = 0.68,
   scale = 1.9,
-  tint = "#7b6cff",
+  tint = "#3f8f7a",
 }: ThinFilmProps) {
   const uniforms = useMemo(
     () => ({
@@ -63,7 +63,7 @@ export function ThinFilm({
         className={cn("h-full w-full", className)}
         aria-hidden
         style={{
-          background: `radial-gradient(120% 90% at 30% 25%, ${tint} 0%, #1b1440 38%, #06060a 72%), linear-gradient(120deg, #06060a 0%, #2a1a4d 55%, #06060a 100%)`,
+          background: `radial-gradient(120% 90% at 30% 25%, ${tint} 0%, #12312b 38%, #070a09 72%), linear-gradient(120deg, #070a09 0%, #1d3f36 55%, #070a09 100%)`,
         }}
       />
     );
