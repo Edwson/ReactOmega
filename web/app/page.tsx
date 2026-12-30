@@ -77,7 +77,7 @@ export default function Home() {
             >
               Browse components →
             </Link>
-            <CopyButton text="npx reactomega add magnetic-text spring-mesh" className="px-4 py-3 text-sm" />
+            <CopyButton text="npx -y github:Edwson/ReactOmega add magnetic-text spring-mesh" className="px-4 py-3 text-sm" />
           </div>
 
           <div className="mt-7 flex items-center justify-center gap-2 text-xs text-neutral-500">
