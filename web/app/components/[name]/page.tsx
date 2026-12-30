@@ -38,7 +38,7 @@ export default async function Page({ params }: Params) {
       ) : material ? (
         <Stage name={name} className="h-[420px] overflow-hidden lg:h-[620px]" />
       ) : (
-        <div className="border-y border-[var(--ro-line)] py-5"><Stage name={name} className="mx-auto h-[420px] max-w-[1000px] px-5 sm:h-[520px]" /></div>
+        <div className="border-y border-[var(--ro-line)] py-5"><Stage name={name} className={`mx-auto ${name === "data-table" ? "h-[480px]" : "h-[420px]"} max-w-[1000px] px-5 sm:h-[520px]`} /></div>
       )}
 
       <div className={`${gut} grid gap-x-14 gap-y-14 pt-14 lg:grid-cols-2`}>
