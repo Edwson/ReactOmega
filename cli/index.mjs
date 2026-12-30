@@ -5,8 +5,8 @@
  * Copies a component (and its primitive dependencies) straight into your project,
  * shadcn-style: you own the code. Zero runtime dependencies (Node 18+ built-ins).
  *
- *   npx reactomega list [--category text|interaction|cursor|scroll|shader|physics|components]
- *   npx reactomega add split-text magnetic [--cwd .] [--registry <url|dir>] [--dry]
+ *   npx -y github:Edwson/ReactOmega list [--category text|interaction|cursor|scroll|shader|physics|components]
+ *   npx -y github:Edwson/ReactOmega add split-text magnetic [--cwd .] [--registry <url|dir>] [--dry]
  *
  * --registry defaults to the published registry on jsDelivr; pass a local path
  * (the repo root) to run against your own checkout.
@@ -74,7 +74,7 @@ async function cmdList() {
     for (const i of inCat) console.log(`  ${color("cyan", i.name.padEnd(16))} ${color("gray", i.description)}`);
     console.log("");
   }
-  console.log(color("gray", `add one with:  npx reactomega add ${comps[0]?.name}\n`));
+  console.log(color("gray", `add one with:  npx -y github:Edwson/ReactOmega add ${comps[0]?.name}\n`));
 }
 
 async function cmdAdd() {
