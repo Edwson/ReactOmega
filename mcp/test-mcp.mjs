@@ -55,7 +55,7 @@ try {
   const add = sc(await client.callTool({ name: "add_component", arguments: { name: "magnetic" } }));
   const targets = add.files.map((f) => f.target).sort();
   ok(targets.includes("lib/utils.ts") && targets.includes("hooks/use-prefers-reduced-motion.ts") && targets.includes("components/reactomega/magnetic.tsx"), "add_component bundles component + primitives");
-  ok(/npx reactomega add magnetic/.test(add.install.cli) && /shadcn/.test(add.install.shadcn), "add_component returns install commands");
+  ok(/npx -y github:Edwson\/ReactOmega add magnetic/.test(add.install.cli) && /shadcn/.test(add.install.shadcn), "add_component returns install commands");
 
   const bad = await client.callTool({ name: "get_component", arguments: { name: "does-not-exist" } });
   ok(bad.isError === true, "unknown component sets isError");

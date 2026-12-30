@@ -81,7 +81,7 @@ export function loadRegistry() {
       return {
         name,
         install: {
-          cli: `npx reactomega add ${name}`,
+          cli: `npx -y github:Edwson/ReactOmega add ${name}`,
           shadcn: `npx shadcn@latest add ${BASE}/${name}.json`,
         },
         npmInstall: npm.size ? `npm install ${[...npm].sort().join(" ")}` : null,
